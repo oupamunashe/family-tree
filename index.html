@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Muchenga &amp; Dyoko Family Tree</title>
+  <meta name="description" content="Our family tree — Muchenga and Dyoko (Aswel) families.">
+  <meta property="og:title" content="Muchenga & Dyoko Family Tree">
+  <meta property="og:description" content="Tap to explore our family. Ask the family group for the PIN.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌳</text></svg>">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/family-chart@0.9.0/dist/styles/family-chart.css">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/family-chart@0.9.0/dist/family-chart.min.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <!-- PIN gate -->
+  <div id="pin-gate" class="pin-gate" role="dialog" aria-modal="true" aria-labelledby="pin-title">
+    <form id="pin-form" class="pin-card" autocomplete="off">
+      <div class="pin-emoji" aria-hidden="true">🌳</div>
+      <h1 id="pin-title">Our Family Tree</h1>
+      <p class="pin-sub">Muchenga &amp; Dyoko (Aswel) families</p>
+      <label for="pin-input" class="pin-label">Enter the family PIN</label>
+      <input id="pin-input" class="pin-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" required>
+      <p id="pin-error" class="pin-error" role="alert" hidden>That PIN isn't right. Ask in the family group.</p>
+      <button type="submit" class="btn btn-primary btn-block">Open the tree</button>
+    </form>
+  </div>
+
+  <div id="app" class="app" hidden>
+    <header class="topbar">
+      <div class="topbar-row">
+        <button id="viewer-btn" class="viewer-btn" type="button" aria-haspopup="dialog" title="Choose who is viewing">
+          <span class="viewer-label">Viewing as</span>
+          <span id="viewer-name" class="viewer-name">Everyone</span><span aria-hidden="true">▾</span>
+        </button>
+        <div class="search">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.06l4.24 4.24-1.4 1.4-4.24-4.24A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
+          <input id="search-input" type="search" placeholder="Search name, place, notes…" aria-label="Search the family" aria-controls="search-results" autocomplete="off" enterkeyhint="search">
+          <button id="search-clear" class="search-clear" type="button" aria-label="Clear search" hidden>×</button>
+        </div>
+        <div class="roots">
+          <button id="roots-btn" class="roots-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Jump to family roots">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 0 1 4.9 4A4.5 4.5 0 0 1 16.5 15H13v3.6l3.2 2.4h-2.5L12 19.7 10.3 21H7.8l3.2-2.4V15H7.5A4.5 4.5 0 0 1 7.1 6 5 5 0 0 1 12 2Z"/></svg>
+            <span>Roots</span>
+          </button>
+          <div id="roots-menu" class="export-menu roots-menu" role="menu" hidden></div>
+        </div>
+      </div>
+      <ul id="search-results" class="search-results" role="listbox" aria-label="Search results" hidden></ul>
+    </header>
+
+    <main class="stage">
+      <div id="FamilyChart" class="f3"></div>
+      <p id="load-error" class="load-error" hidden>The tree couldn't load. Check your connection and refresh.</p>
+
+      <div class="legend">
+        <button id="legend-btn" class="legend-btn" type="button" aria-expanded="false" aria-controls="legend-body">
+          <span class="legend-dots" aria-hidden="true"><i class="d-m"></i><i class="d-f"></i><i class="d-u"></i></span>Legend
+        </button>
+        <div id="legend-body" class="legend-body" hidden>
+          <h3>Cards</h3>
+          <p><span class="sw sw-m"></span>Male</p>
+          <p><span class="sw sw-f"></span>Female</p>
+          <p><span class="sw sw-u"></span>Unspecified</p>
+          <p><span class="sw sw-unk"></span>Name not known yet</p>
+          <h3>Lines</h3>
+          <p><svg class="ln" viewBox="0 0 34 12" aria-hidden="true"><line class="lg-union" x1="1" y1="6" x2="33" y2="6"/><circle class="lg-ring" cx="14.5" cy="6" r="3.6"/><circle class="lg-ring" cx="19.5" cy="6" r="3.6"/></svg>Marriage / union</p>
+          <p><svg class="ln" viewBox="0 0 34 12" aria-hidden="true"><line class="lg-child" x1="1" y1="6" x2="33" y2="6"/></svg>Direct children</p>
+          <p><svg class="ln" viewBox="0 0 34 12" aria-hidden="true"><line class="lg-separate" x1="1" y1="6" x2="33" y2="6"/></svg>Separate union / half-siblings</p>
+          <h3>Left edge of a card</h3>
+          <p id="legend-sides"></p>
+        </div>
+      </div>
+
+      <div class="controls" role="toolbar" aria-label="Tree view controls">
+        <button id="zoom-in" class="ctrl" type="button" aria-label="Zoom in">+</button>
+        <button id="zoom-out" class="ctrl" type="button" aria-label="Zoom out">−</button>
+        <button id="zoom-fit" class="ctrl" type="button" aria-label="Fit tree to screen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2H6v3H4Zm11-5h5v5h-2V6h-3V4ZM4 15h2v3h3v2H4v-5Zm14 3v-3h2v5h-5v-2h3Z"/></svg>
+        </button>
+        <button id="toggle-detail" class="ctrl" type="button" aria-label="Switch to compact cards" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v6H3V5Zm2 2v2h14V7H5Zm-2 6h18v6H3v-6Zm2 2v2h14v-2H5Z"/></svg>
+        </button>
+        <button id="export-btn" class="ctrl" type="button" aria-label="Export tree" aria-haspopup="menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v9.17l3.59-3.58L18 10l-6 6-6-6 1.41-1.41L11 12.17V3ZM5 18h14v2H5v-2Z"/></svg>
+        </button>
+        <button id="admin-btn" class="ctrl ctrl-admin" type="button" aria-label="Admin mode (locked)" aria-haspopup="menu" aria-expanded="false">
+          <svg class="icon-locked" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 0 1 5 5v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h1V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v3h6V7a3 3 0 0 0-3-3Z"/></svg>
+          <svg class="icon-unlocked" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 0 1 5 5h-2a3 3 0 0 0-6 0v3h9a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h1V7a5 5 0 0 1 5-5Z"/></svg>
+        </button>
+        <div id="admin-menu" class="export-menu admin-menu" role="menu" hidden>
+          <p id="admin-status" class="menu-note"></p>
+          <button type="button" role="menuitem" data-admin="export">Export updated family-data.js</button>
+          <button type="button" role="menuitem" data-admin="discard">Discard edits on this device</button>
+          <button type="button" role="menuitem" data-admin="lock">Lock admin mode</button>
+        </div>
+        <div id="export-menu" class="export-menu" role="menu" hidden>
+          <button type="button" role="menuitem" data-export="json">Download JSON backup</button>
+          <button type="button" role="menuitem" data-export="ged">Download GEDCOM (.ged)</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Person drawer -->
+    <section id="drawer" class="drawer" aria-label="Person details" aria-hidden="true">
+      <button id="drawer-handle" class="drawer-handle" type="button" aria-label="Expand details" aria-expanded="false"><span></span></button>
+      <div class="drawer-head">
+        <div class="drawer-title">
+          <h2 id="p-name"></h2>
+          <p id="p-nick" class="p-nick" hidden></p>
+        </div>
+        <button id="drawer-close" class="icon-btn" type="button" aria-label="Close details">×</button>
+      </div>
+      <div id="p-badges" class="badges"></div>
+      <div id="admin-actions" class="admin-actions" hidden>
+        <button type="button" class="btn btn-admin" data-edit="edit">✏️ Edit person</button>
+        <button type="button" class="btn btn-admin" data-edit="spouse">+ Add spouse</button>
+        <button type="button" class="btn btn-admin" data-edit="child">+ Add child</button>
+      </div>
+      <div class="drawer-body">
+        <p id="p-summary" class="p-summary"></p>
+        <dl class="facts">
+          <div id="p-loc-row" hidden><dt>📍 Location</dt><dd id="p-loc"></dd></div>
+          <div id="p-notes-row" hidden><dt>📝 Notes</dt><dd id="p-notes"></dd></div>
+        </dl>
+        <div id="p-rels" class="rels"></div>
+        <div class="drawer-actions">
+          <button id="copy-link" class="btn btn-primary" type="button">🔗 Copy direct link to person</button>
+          <button id="share-link" class="btn" type="button" hidden>Share…</button>
+          <input id="link-fallback" class="link-fallback" type="text" readonly aria-label="Direct link to this person" hidden>
+          <label id="link-me-row" class="link-me" hidden><input id="link-me" type="checkbox"> <span id="link-me-text">Open the link as me</span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who is viewing? -->
+    <dialog id="viewer-dialog" class="sheet" aria-labelledby="viewer-title">
+      <form method="dialog" class="sheet-inner">
+        <div class="sheet-head">
+          <h2 id="viewer-title">Who's viewing?</h2>
+          <button type="button" class="icon-btn" data-close aria-label="Close">×</button>
+        </div>
+        <p class="sheet-sub">Pick yourself to see how everyone is related to you, and which side of your family they're on.</p>
+        <button id="viewer-neutral" type="button" class="btn btn-block">Browse neutrally (no "me")</button>
+        <input id="viewer-search" class="field" type="search" placeholder="Find your name…" aria-label="Find your name" autocomplete="off">
+        <ul id="viewer-list" class="pick-list" aria-label="People"></ul>
+      </form>
+    </dialog>
+
+    <!-- Admin PIN -->
+    <dialog id="admin-dialog" class="sheet sheet-small" aria-labelledby="admin-title">
+      <form id="admin-form" method="dialog" class="sheet-inner">
+        <div class="sheet-head">
+          <h2 id="admin-title">Admin mode</h2>
+          <button type="button" class="icon-btn" data-close aria-label="Close">×</button>
+        </div>
+        <label class="field-label" for="admin-pin">Admin PIN</label>
+        <input id="admin-pin" class="field pin-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off">
+        <p id="admin-error" class="pin-error" role="alert" hidden>Wrong admin PIN.</p>
+        <button type="submit" value="unlock" class="btn btn-primary btn-block">Unlock editing</button>
+      </form>
+    </dialog>
+
+    <!-- Edit / add person -->
+    <dialog id="edit-dialog" class="sheet" aria-labelledby="edit-title">
+      <form id="edit-form" method="dialog" class="sheet-inner">
+        <div class="sheet-head">
+          <h2 id="edit-title">Edit person</h2>
+          <button type="button" class="icon-btn" data-close aria-label="Close">×</button>
+        </div>
+        <p id="edit-sub" class="sheet-sub"></p>
+        <label class="field-label" for="f-name">Full name</label>
+        <input id="f-name" name="name" class="field" required autocomplete="off" placeholder="e.g. Tendai Muchenga or Child (Name Unknown)">
+        <label class="field-label" for="f-nickname">Nickname</label>
+        <input id="f-nickname" name="nickname" class="field" autocomplete="off" placeholder="e.g. Tete Mai Gibson">
+        <fieldset class="gender-pick">
+          <legend class="field-label">Gender</legend>
+          <label class="g-opt g-M"><input type="radio" name="gender" value="M"><span><i></i>Male</span></label>
+          <label class="g-opt g-F"><input type="radio" name="gender" value="F"><span><i></i>Female</span></label>
+          <label class="g-opt g-U"><input type="radio" name="gender" value=""><span><i></i>Unspecified</span></label>
+        </fieldset>
+        <div id="f-generation-wrap">
+          <label class="field-label" for="f-generation">Generation</label>
+          <input id="f-generation" name="generation" class="field field-short" type="number" min="1" max="12" step="1">
+        </div>
+        <label class="check"><input id="f-deceased" name="deceased" type="checkbox"> Deceased ✝️</label>
+        <div id="f-other-parent-wrap">
+          <label class="field-label" for="f-other-parent">Other parent</label>
+          <select id="f-other-parent" name="otherParent" class="field"></select>
+        </div>
+        <label class="field-label" for="f-location">Location</label>
+        <input id="f-location" name="location" class="field" autocomplete="off" placeholder="e.g. Mt Darwin">
+        <label class="field-label" for="f-branch">Branch</label>
+        <input id="f-branch" name="branch" class="field" autocomplete="off">
+        <label class="field-label" for="f-notes">Notes</label>
+        <textarea id="f-notes" name="notes" class="field" rows="4"></textarea>
+        <p class="sheet-sub">Saved on this device straight away. Use <strong>Export updated family-data.js</strong> in the admin menu to publish for everyone.</p>
+        <button type="submit" value="save" class="btn btn-primary btn-block">Save</button>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+</body>
+</html>
