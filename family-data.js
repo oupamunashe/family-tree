@@ -1441,7 +1441,7 @@ export const familyData = [
   },
   {
     id: "g3_kareb_chindove",
-    data: {"name": "Kareb Chindove", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 3, "branch": "Machipisa's Line", "location": "", "notes": ""},
+    data: {"name": "Karen Chindove", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 3, "branch": "Machipisa's Line", "location": "", "notes": ""},
     rels: {"parents": ["g2_farai", "g2_samuel_chindove"], "spouses": [], "children": []}
   },
   {
