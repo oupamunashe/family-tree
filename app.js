@@ -723,6 +723,7 @@ function decorateLinks(duration) {
     .transition('ring').duration(duration).attr('transform', at).style('opacity', 1);
 }
 
+
 function cardTone(id) {
   if (!viewerId) return { cls: `l-${neutralLine(id).key}`, meta: neutralLine(id).short };
   if (id === viewerId) return { cls: 's-self', rel: { en: 'You', sn: '' }, meta: '' };
@@ -738,13 +739,19 @@ function renderCard(d) {
   const cls = ['fc-card', `g-${x.gender || 'U'}`, tone.cls];
   if (isPlaceholder(p)) cls.push('is-placeholder');
   if (x.deceased) cls.push('is-deceased');
+  // Drawn more than once (a partner in two families): say who else they're with, so the copies read as one person.
+  let same = '';
+  if (d.duplicate) {
+    const others = d.spouse ? p.rels.spouses.filter((sid) => sid !== d.spouse.data.id && byId.has(sid)) : [];
+    same = `<div class="fc-same">⇄ ${others.length ? `Also with ${esc(listJoin(others.map((sid) => P(sid).data.name)))}` : `Same person, shown ${d.duplicate}×`}</div>`;
+  }
   const more = d.all_rels_displayed === false ? '<span class="fc-more" title="More relatives — tap to explore"></span>' : '';
   return `<div class="${cls.join(' ')}" aria-label="${esc(x.name)}">${more}
     <div class="fc-name">${esc(x.name)}${x.deceased ? ' ✝️' : ''}</div>
     ${x.nickname ? `<div class="fc-nick">“${esc(x.nickname)}”</div>` : ''}
     ${tone.rel ? `<div class="fc-rel">${esc(tone.rel.en)}${tone.rel.sn ? ` <span class="sn">· ${esc(tone.rel.sn)}</span>` : ''}</div>` : ''}
     <div class="fc-meta">${viewerId ? esc(tone.meta) : `Gen ${x.generation}${tone.meta ? ` · ${esc(tone.meta)}` : ''}`}</div>
-    ${x.location ? `<div class="fc-loc">📍 ${esc(x.location)}</div>` : ''}
+    ${x.location ? `<div class="fc-loc">📍 ${esc(x.location)}</div>` : ''}${same}
   </div>`;
 }
 
