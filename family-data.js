@@ -45,17 +45,17 @@ export const familyData = [
   },
   {
     id: "g2_poda",
-    data: {"name": "Poda Muchenga", "nickname": "", "gender": null, "deceased": false, "side": "paternal", "generation": 2, "branch": "Poda's Line", "location": "", "notes": ""},
+    data: {"name": "Poda Muchenga", "nickname": "", "gender": "M", "deceased": true, "side": "paternal", "generation": 2, "branch": "Poda's Line", "location": "", "notes": ""},
     rels: {"parents": ["g1_vhorogonya", "g1_azhuwana"], "spouses": [], "children": ["g3_rodias", "g3_winnie", "g3_hwanetsa", "g3_yeukai"]}
   },
   {
     id: "g1_muzungu",
-    data: {"name": "Sekuru Muzungu Dyoko", "nickname": "", "gender": "M", "deceased": false, "side": "maternal", "generation": 1, "branch": "Dyoko Roots", "location": "Originally from Zambia; settled in Zimbabwe", "notes": "Originally from Zambia. Had 3 wives, including Gogo Stanya, and 5 brothers. One of his brothers had 3 sons — Dishon Makore, Edgar Makore and Mike Makore — who took their mother's maiden name, Makore, after their father passed on in Zambia and they moved to Zimbabwe."},
+    data: {"name": "Sekuru Muzungu Dyoko", "nickname": "", "gender": "M", "deceased": true, "side": "maternal", "generation": 1, "branch": "Dyoko Roots", "location": "Originally from Zambia; settled in Zimbabwe", "notes": "Originally from Zambia. Had 3 wives, including Gogo Stanya, and 5 brothers. One of his brothers had 3 sons — Dishon Makore, Edgar Makore and Mike Makore — who took their mother's maiden name, Makore, after their father passed on in Zambia and they moved to Zimbabwe."},
     rels: {"parents": [], "spouses": ["g1_stanya"], "children": ["g2_george", "g2_aswel", "g2_ariel", "g2_boy", "g2_mary", "g2_kawocha", "g2_simon"]}
   },
   {
     id: "g1_stanya",
-    data: {"name": "Gogo Stanya", "nickname": "", "gender": "F", "deceased": false, "side": "maternal", "generation": 1, "branch": "Dyoko Roots", "location": "Mozambique (family origin)", "notes": "Her brothers were Chimugwara and Meki, from Mozambique. Meki married and had a son, who had 3 children: Helen (Gogo Herena), Mai Mbofana, and a boy."},
+    data: {"name": "Gogo Stanya", "nickname": "", "gender": "F", "deceased": true, "side": "maternal", "generation": 1, "branch": "Dyoko Roots", "location": "Mozambique (family origin)", "notes": "Her brothers were Chimugwara and Meki, from Mozambique. Meki married and had a son, who had 3 children: Helen (Gogo Herena), Mirriana Rice, Mai Mbofana, and a boy."},
     rels: {"parents": [], "spouses": ["g1_muzungu"], "children": ["g2_george", "g2_aswel", "g2_ariel", "g2_boy", "g2_mary", "g2_kawocha", "g2_simon"]}
   },
   {
@@ -730,7 +730,7 @@ export const familyData = [
   },
   {
     id: "g4_elliot",
-    data: {"name": "Elliot", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Clever's Line", "location": "", "notes": ""},
+    data: {"name": "Elliot Muchenga", "nickname": "", "gender": "M", "deceased": true, "side": "paternal", "generation": 4, "branch": "Clever's Line", "location": "", "notes": ""},
     rels: {"parents": ["g3_obert", "g3_obert_sp"], "spouses": [], "children": []}
   },
   {
@@ -740,7 +740,7 @@ export const familyData = [
   },
   {
     id: "g3_semwa",
-    data: {"name": "Semwa Munyame", "nickname": "", "gender": null, "deceased": false, "side": "paternal", "generation": 3, "branch": "Clever's Line", "location": "", "notes": ""},
+    data: {"name": "Semwa Munyame", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 3, "branch": "Clever's Line", "location": "", "notes": ""},
     rels: {"parents": ["g2_clever", "g2_serina"], "spouses": [], "children": []}
   },
   {
