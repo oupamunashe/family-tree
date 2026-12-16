@@ -1073,12 +1073,12 @@ function personSummary(id) {
   const kids = p.rels.children.length;
   const kidsText = kids ? `${numberWord(kids)} ${kids === 1 ? 'child' : 'children'}` : '';
   const countText = (n) => `${numberWord(n)} ${n === 1 ? 'child' : 'children'}`;
+  // With more than one partner, say which children belong to which ("John Mudzingwa (seven children) and Philemon Mudzingwa").
+  const withEach = p.rels.spouses.map((sid, i) => {
+    const n = p.rels.children.filter((cid) => P(cid).rels.parents.includes(sid)).length;
+    return `${spouses[i]}${n ? ` (${countText(n)})` : ''}`;
+  });
   if (spouses.length > 1) {
-    // Say which children belong to which marriage ("John Mudzingwa (seven children) and Philemon Mudzingwa").
-    const withEach = p.rels.spouses.map((sid, i) => {
-      const n = p.rels.children.filter((cid) => P(cid).rels.parents.includes(sid)).length;
-      return `${spouses[i]}${n ? ` (${countText(n)})` : ''}`;
-    });
     clauses.push(`married to ${listJoin(withEach)}`);
   } else if (spouses.length) clauses.push(`married to ${listJoin(spouses)}${kids ? ` with ${kidsText}` : ''}`);
   else if (kids) clauses.push(`${gendered(p, 'father', 'mother', 'parent')} of ${kidsText}`);
@@ -1091,7 +1091,7 @@ function personSummary(id) {
     const withKids = kids ? `, with ${kidsText}` : '';
     let text;
     if (founder) text = `${name} is a founding ancestor of the ${founder.line} family${clauses.length ? `, ${clauses.join(', ')}` : ''}`;
-    else if (marriedInto && spouses.length) text = `${name} married into the ${marriedInto} family as the ${gendered(p, 'husband', 'wife', 'spouse')} of ${listJoin(spouses)}${withKids}`;
+    else if (marriedInto && spouses.length) text = `${name} married into the ${marriedInto} family as the ${gendered(p, 'husband', 'wife', 'spouse')} of ${spouses.length > 1 ? listJoin(withEach) : `${listJoin(spouses)}${withKids}`}`;
     else if (clauses.length) text = `${name} is ${clauses.join(', and ')}`;
     else text = `${name} is recorded in ${p.data.branch || 'the family tree'}`;
     return { lead: summaryLead(id), text: `${text}.` };

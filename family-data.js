@@ -961,8 +961,8 @@ export const familyData = [
   },
   {
     id: "g4_regina",
-    data: {"name": "Regina Njanje", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Maneya's Line", "location": "", "notes": ""},
-    rels: {"parents": ["g3_catherine", "g3_njanje"], "spouses": [], "children": ["g5_tinashe_regina"]}
+    data: {"name": "Regina Njanje", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Maneya's Line", "location": "", "notes": "Mother of Tinashe Dzangare, with Dzangare (her sister Elizabeth's husband)."},
+    rels: {"parents": ["g3_catherine", "g3_njanje"], "spouses": ["g4_dzangare"], "children": ["g5_tinashe_regina"]}
   },
   {
     id: "g4_annatoria",
@@ -1021,8 +1021,8 @@ export const familyData = [
   },
   {
     id: "g4_dzangare",
-    data: {"name": "Dzangare", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Maneya's Line", "location": "", "notes": "Husband of Elizabeth Njanje."},
-    rels: {"parents": [], "spouses": ["g4_elizabeth_njanje"], "children": ["g5_prestige", "g5_fidelity", "g5_felix", "g5_tatenda"]}
+    data: {"name": "Dzangare", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Maneya's Line", "location": "", "notes": "Husband of Elizabeth Njanje. Also father of Tinashe Dzangare, with Regina Njanje."},
+    rels: {"parents": [], "spouses": ["g4_elizabeth_njanje", "g4_regina"], "children": ["g5_prestige", "g5_fidelity", "g5_felix", "g5_tatenda", "g5_tinashe_regina"]}
   },
   {
     id: "g5_prestige",
@@ -1056,8 +1056,8 @@ export const familyData = [
   },
   {
     id: "g5_tinashe_regina",
-    data: {"name": "Tinashe", "nickname": "", "gender": null, "deceased": false, "side": "paternal", "generation": 5, "branch": "Maneya's Line", "location": "", "notes": "Child of Regina Njanje."},
-    rels: {"parents": ["g4_regina"], "spouses": [], "children": []}
+    data: {"name": "Tinashe Dzangare", "nickname": "", "gender": null, "deceased": false, "side": "paternal", "generation": 5, "branch": "Maneya's Line", "location": "", "notes": "Child of Regina Njanje and Dzangare (Elizabeth Njanje's husband), so a half-sibling to Elizabeth's children."},
+    rels: {"parents": ["g4_regina", "g4_dzangare"], "spouses": [], "children": []}
   },
   {
     id: "g5_talent",
