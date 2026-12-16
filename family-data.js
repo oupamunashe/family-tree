@@ -685,22 +685,22 @@ export const familyData = [
   },
   {
     id: "g4_christpen",
-    data: {"name": "Christpen", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Clever's Line", "location": "", "notes": ""},
+    data: {"name": "Christpen Muchenga", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Clever's Line", "location": "", "notes": ""},
     rels: {"parents": ["g3_patias", "g3_ronia"], "spouses": [], "children": []}
   },
   {
     id: "g4_patricia_lisa",
-    data: {"name": "Patricia", "nickname": "Mai Lisa", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Clever's Line", "location": "Mutare", "notes": "Daughter of Patias Muchenga and Ronia Madzivachando."},
-    rels: {"parents": ["g3_patias", "g3_ronia"], "spouses": ["g4_marange"], "children": ["g5_lisa"]}
+    data: {"name": "Patricia Muchenga", "nickname": "Mai Lisa", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Clever's Line", "location": "Mutare", "notes": "Daughter of Patias Muchenga and Ronia Madzivachando."},
+    rels: {"parents": ["g3_patias", "g3_ronia"], "spouses": ["g4_marange"], "children": ["g5_lisa", "g5_ruvarashe", "g5_junior", "g5_boy"]}
   },
   {
     id: "g4_marange",
     data: {"name": "Marange", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Clever's Line", "location": "", "notes": "Husband of Patricia (Mai Lisa)."},
-    rels: {"parents": [], "spouses": ["g4_patricia_lisa"], "children": ["g5_lisa"]}
+    rels: {"parents": [], "spouses": ["g4_patricia_lisa"], "children": ["g5_lisa", "g5_ruvarashe", "g5_junior", "g5_boy"]}
   },
   {
     id: "g5_lisa",
-    data: {"name": "Lisa", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 5, "branch": "Clever's Line", "location": "", "notes": ""},
+    data: {"name": "Lisa Marange", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 5, "branch": "Clever's Line", "location": "", "notes": ""},
     rels: {"parents": ["g4_patricia_lisa", "g4_marange"], "spouses": [], "children": []}
   },
   {
@@ -1187,5 +1187,20 @@ export const familyData = [
     id: "g4_zvisinei",
     data: {"name": "Zvisinei", "nickname": "", "gender": null, "deceased": false, "side": "paternal", "generation": 4, "branch": "Poda's Line", "location": "", "notes": ""},
     rels: {"parents": ["g3_yeukai"], "spouses": [], "children": []}
+  },
+  {
+    id: "g5_ruvarashe",
+    data: {"name": "Ruvarashe Marange", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 5, "branch": "Clever's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g4_patricia_lisa", "g4_marange"], "spouses": [], "children": []}
+  },
+  {
+    id: "g5_junior",
+    data: {"name": "Junior Marange", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 5, "branch": "Clever's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g4_patricia_lisa", "g4_marange"], "spouses": [], "children": []}
+  },
+  {
+    id: "g5_boy",
+    data: {"name": "Boy", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 5, "branch": "Clever's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g4_patricia_lisa", "g4_marange"], "spouses": [], "children": []}
   }
 ];
