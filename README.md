@@ -7,7 +7,7 @@ A mobile-first family tree for the family WhatsApp group. Plain HTML, CSS and Ja
 | `index.html` | The page: PIN screen, header (Viewing as, search, Roots), tree, legend, person drawer |
 | `styles.css` | Dark mobile styling |
 | `app.js` | Tree, search, deep links, drawer, "Viewing as", admin editing, export. Both PINs are set at the top |
-| `family-data.js` | **Everyone in the family** (235 people, generations 1–6). Edit it directly or through Admin mode |
+| `family-data.js` | **Everyone in the family** (355 people, generations 0–6). Edit it directly or through Admin mode |
 | `validate.mjs` | Checks `family-data.js` for mistakes |
 
 ## Updating the family
@@ -38,11 +38,11 @@ Each person in `family-data.js` looks like this:
 
 - **id**: a short unique code. The convention is `g<generation>_<firstname>`. It appears in shared links (`?person=g4_oupa`), so don't change it once links are out.
 - **gender**: `"M"`, `"F"` or `null` (unspecified, shown grey). **deceased**: `true` adds a ✝️.
-- **side**: `"paternal"` (Muchenga), `"maternal"` (Dyoko/Aswel) or `"both"` (Godfrey and Mary's family). This is Oupa's point of view and goes into exports. The app itself works out each person's side from whoever is "viewing as" (see below), so you don't need to keep it perfect.
-- **generation**: 1 = Oupa's great-grandparents (Sekuru Muzungu Dyoko, Vhorogonya Muchenga), 4 = Oupa's generation.
+- **side**: `"paternal"` (Muchenga), `"maternal"` (Dyoko/Aswel and Chimvuri) or `"both"` (Godfrey and Mary's family). This is Oupa's point of view and goes into exports. The app itself works out each person's side from whoever is "viewing as" (see below), so you don't need to keep it perfect.
+- **generation**: 1 = Oupa's great-grandparents (Vhorogonya Muchenga, Sekuru Muzungu Dyoko, Sekuru Chimvuri), 4 = Oupa's generation. 0 is used once, for the unnamed father of Sekuru Chimvuri and his brother and sisters.
 - **location / notes / nickname**: free text. All of it is searchable.
 
-**List children eldest first.** The order of each parent's `children` is treated as birth order. The tree keeps every row of brothers and sisters in that order whoever is tapped. It also drives "older sister" / "younger brother", the elder/younger Shona titles (Mukoma vs Munin'ina, Babamukuru vs Babamunini, Maiguru vs Mainini), and "second child (firstborn son)" in the profile summary. A child added in Admin mode goes at the end, as the youngest.
+**List children eldest first.** The order of each parent's `children` is treated as birth order. The tree keeps every row of brothers and sisters in that order whoever is tapped. It also drives "older sister" / "younger brother", the elder/younger Shona titles (Mukoma vs Munin'ina, Babamukuru vs Babamunini, Maiguru vs Mainini), and "second child (firstborn son)" in the profile summary. A child added in Admin mode goes at the end, as the youngest. If nobody knows the order (as with Sekuru Chimvuri and his brother and sisters), add the parent's id to `BIRTH_ORDER_UNKNOWN` in `app.js`, and the app won't guess who is older.
 
 **Children from a different relationship**: if a child's other parent isn't the person's main partner, add that partner as a spouse too (use `"First Partner (Name Unknown)"` if you don't know the name), listed *after* the main marriage. The tree treats the first spouse in `spouses` as the main marriage. Children of any other union, or of one recorded parent who is married to someone else, get a dashed violet line and a "Separate union" badge. Jane Chimvuri's first partner, the father of Cephas Kadango, is set up this way.
 
@@ -89,7 +89,7 @@ The PINs only stop casual viewing of forwarded links. It is not real security: a
 - **Tap a person** to centre the tree on them and open their details. Tap names in the drawer to jump to parents, spouses, siblings or children.
 - **Copy direct link** gives a URL that opens the tree on that person, ready to paste into WhatsApp.
 - **Search** matches names, nicknames, places and notes (try "Zambia" or "Akim").
-- **Roots** (the 🌳 button beside the search bar) jumps to Vhorogonya Muchenga, Sekuru Muzungu Dyoko, or any main line (Clever's, Sabina's, Maneya's, Sakina's, Poda's, Aswel Malunga's…). When you're viewing as someone, it adds "My Branch" and that person's Paternal/Maternal Roots. The tree shows up to six generations above and below whoever is in focus.
+- **Roots** (the 🌳 button beside the search bar) jumps to Muchenga Roots (Vhorogonya), Dyoko Roots (Sekuru Muzungu), Chimvuri Roots (Chimupepe), or any main line (Clever's, Sabina's, Maneya's, Sakina's, Poda's, Aswel Malunga's…). When you're viewing as someone, it adds "My Branch" and that person's Paternal/Maternal Roots. The tree shows up to six generations above and below whoever is in focus.
 - **Lines**: gold lines with a pair of rings join partners; solid blue lines lead to children of the main marriage; dashed violet lines lead to children of a separate union (half-siblings). Tap **Legend** (bottom left) for a key to the card colours (blue male, pink female, grey unspecified) and line styles.
 - **Floating buttons** (right): zoom in/out, fit everything, switch between compact and detailed cards, and export. A blue dot on a card means that person has more relatives off-screen.
 - **Export** downloads a JSON backup or a GEDCOM `.ged` file, which Family Echo, Gramps, Ancestry and MyHeritage can import.

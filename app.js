@@ -15,14 +15,21 @@ const TRANSITION_MS = 650;
 const TREE_DEPTH = 6;
 
 // Founding couples. Their descendants get a neutral "line" tag when no one is "viewing as".
+// A "minor" line gives way when someone also descends from another founder: Jane Chimvuri's children
+// with Aswel Malunga are tagged Dyoko (the father's line), not "Dyoko & Chimvuri".
 const FOUNDERS = [
   { line: 'Muchenga', key: 'muchenga', ids: ['g1_vhorogonya', 'g1_azhuwana'] },
   { line: 'Dyoko', key: 'dyoko', ids: ['g1_muzungu', 'g1_stanya'] },
+  { line: 'Chimvuri', key: 'chimvuri', ids: ['g0_chimvuri_father', 'g1_chimvuri', 'g1_kutsenga'], minor: true },
 ];
+// Parents whose children's birth order isn't known. Their children get no "older/younger" labels,
+// no elder/younger Shona titles and no "second child" wording. The order of the list is kept as written.
+const BIRTH_ORDER_UNKNOWN = new Set(['g0_chimvuri_father']);
 // Shown in the "Roots" menu beside the search bar.
 const ROOT_LINES = [
-  { label: 'Vhorogonya Muchenga · Muchenga roots', id: 'g1_vhorogonya', tone: 'muchenga' },
-  { label: 'Sekuru Muzungu Dyoko · Dyoko roots', id: 'g1_muzungu', tone: 'dyoko' },
+  { label: 'Muchenga Roots (Vhorogonya)', id: 'g1_vhorogonya', tone: 'muchenga' },
+  { label: 'Dyoko Roots (Sekuru Muzungu)', id: 'g1_muzungu', tone: 'dyoko' },
+  { label: 'Chimvuri Roots (Chimupepe)', id: 'g1_chimvuri', tone: 'chimvuri' },
   { label: "Clever's Line", id: 'g2_clever', tone: 'muchenga' },
   { label: "Sabina's Line", id: 'g2_sabina', tone: 'muchenga' },
   { label: "Maneya's Line", id: 'g2_maneya', tone: 'muchenga' },
@@ -175,7 +182,7 @@ function birthCompare(xId, yId) {
   const y = P(yId);
   if (!x || !y || xId === yId) return xId === yId ? 0 : null;
   const shared = x.rels.parents.find((pid) => y.rels.parents.includes(pid));
-  if (!shared) return null;
+  if (!shared || BIRTH_ORDER_UNKNOWN.has(shared)) return null;
   const kids = P(shared).rels.children;
   return kids.indexOf(xId) - kids.indexOf(yId);
 }
@@ -207,6 +214,13 @@ function rebuildDerived() {
     const blood = new Set([...ids, ...ids.flatMap((id) => [...descendants(id)])]);
     for (const id of blood) lineOf.get(id).keys.add(f.key);
     for (const id of blood) for (const sp of P(id).rels.spouses) if (!blood.has(sp)) lineOf.get(sp).married.add(f.key);
+  }
+  for (const f of FOUNDERS.filter((x) => x.minor)) {
+    for (const l of lineOf.values()) {
+      if (l.keys.has(f.key) && l.keys.size > 1) l.keys.delete(f.key);
+      if (l.keys.size) l.married.clear();
+      else if (l.married.has(f.key) && l.married.size > 1) l.married.delete(f.key);
+    }
   }
   searchIndex = [...byId.values()].map((p) => ({
     p,
@@ -813,7 +827,7 @@ function initLegend() {
 function renderLegendSides() {
   $('#legend-sides').innerHTML = viewerId
     ? '<span class="sw-edge e-pat"></span>Paternal <span class="sw-edge e-mat"></span>Maternal <span class="sw-edge e-self"></span>You'
-    : '<span class="sw-edge e-much"></span>Muchenga Line <span class="sw-edge e-dyo"></span>Dyoko Line';
+    : '<span class="sw-edge e-much"></span>Muchenga Line <span class="sw-edge e-dyo"></span>Dyoko Line <span class="sw-edge e-chim"></span>Chimvuri Line';
 }
 
 function initRoots() {
@@ -1005,7 +1019,10 @@ function shortName(personId, familyName) {
     return `a ${/^\d/.test(kind) ? 'child' : kind.replace(/ \d+$/, '')} whose name isn't recorded`;
   }
   const words = p.data.name.split(' ');
-  return words.length > 1 && words[words.length - 1] === familyName ? words.slice(0, -1).join(' ') : p.data.name;
+  const rest = words.slice(0, -1).join(' ');
+  // Keep the surname when only a title would be left ("Sekuru Chimvuri", not "Sekuru").
+  if (/^(Sekuru|Gogo|Mbuya|Mai|Amai|Baba|Tete|Dr)$/i.test(rest)) return p.data.name;
+  return words.length > 1 && words[words.length - 1] === familyName ? rest : p.data.name;
 }
 
 const nameInSentence = (pid) => (isPlaceholder(P(pid)) ? shortName(pid, '') : P(pid).data.name);
@@ -1018,14 +1035,16 @@ function birthOrderPhrase(p) {
     return c.rels.parents.length === ps.length && ps.every((x) => c.rels.parents.includes(x));
   });
   const word = gendered(p, 'son', 'daughter', 'child');
-  if (group.length <= 1) return 'only child';
+  if (ps.some((x) => BIRTH_ORDER_UNKNOWN.has(x))) return group.length <= 1 ? 'the only child' : `a ${word}`;
+  // The only child of this couple (or of a lone recorded parent) who has half-brothers or sisters.
+  if (group.length <= 1) return siblingsOf(p).length ? `a ${word}` : 'the only child';
   const rank = group.indexOf(p.id) + 1;
   const youngest = rank === group.length;
   const sameSex = p.data.gender === 'M' || p.data.gender === 'F'
     ? group.filter((cid) => P(cid).data.gender === p.data.gender) : [];
   const sexRank = sameSex.indexOf(p.id) + 1;
-  if (rank === 1) return `firstborn ${word}`;
-  const overall = `${ordinalWord(rank)}${youngest ? ' and youngest' : ''} child`;
+  if (rank === 1) return `the firstborn ${word}`;
+  const overall = `the ${ordinalWord(rank)}${youngest ? ' and youngest' : ''} child`;
   if (!sexRank) return overall;
   return `${overall} (${sexRank === 1 ? 'firstborn' : ordinalWord(sexRank)} ${word})`;
 }
@@ -1040,7 +1059,7 @@ function personSummary(id) {
   if (p.rels.parents.length) {
     const fatherFirst = [...p.rels.parents].sort((x, y) => (P(y).data.gender === 'M') - (P(x).data.gender === 'M'));
     const parents = listJoin(fatherFirst.map(nameInSentence));
-    sentence = `${name} is the ${birthOrderPhrase(p)} of ${parents}`;
+    sentence = `${name} is ${birthOrderPhrase(p)} of ${parents}`;
     const sibs = siblingsOf(p);
     const full = sibs.filter((x) => !x.note).map((x) => x.id).sort((x, y) => birthCompare(x, y) ?? 0);
     const half = sibs.filter((x) => x.note).map((x) => x.id).sort((x, y) => birthCompare(x, y) ?? 0);
@@ -1053,7 +1072,15 @@ function personSummary(id) {
   const spouses = p.rels.spouses.map(nameInSentence);
   const kids = p.rels.children.length;
   const kidsText = kids ? `${numberWord(kids)} ${kids === 1 ? 'child' : 'children'}` : '';
-  if (spouses.length) clauses.push(`married to ${listJoin(spouses)}${kids ? ` with ${kidsText}` : ''}`);
+  const countText = (n) => `${numberWord(n)} ${n === 1 ? 'child' : 'children'}`;
+  if (spouses.length > 1) {
+    // Say which children belong to which marriage ("John Mudzingwa (seven children) and Philemon Mudzingwa").
+    const withEach = p.rels.spouses.map((sid, i) => {
+      const n = p.rels.children.filter((cid) => P(cid).rels.parents.includes(sid)).length;
+      return `${spouses[i]}${n ? ` (${countText(n)})` : ''}`;
+    });
+    clauses.push(`married to ${listJoin(withEach)}`);
+  } else if (spouses.length) clauses.push(`married to ${listJoin(spouses)}${kids ? ` with ${kidsText}` : ''}`);
   else if (kids) clauses.push(`${gendered(p, 'father', 'mother', 'parent')} of ${kidsText}`);
 
   if (!p.rels.parents.length) {
@@ -1565,13 +1592,14 @@ function discardEdits() {
   toast('Local edits discarded');
 }
 
-const DATA_FILE_HEADER = `// Unified Muchenga (paternal) + Dyoko/Aswel (maternal) family dataset.
+const DATA_FILE_HEADER = `// Unified Muchenga (paternal) + Dyoko/Aswel and Chimvuri (maternal) family dataset.
 //
 // Schema: { id, data: { name, nickname, gender, deceased, side, generation, branch, location, notes },
 //           rels: { parents: [], spouses: [], children: [] } }
 //   gender:     "M" | "F" | null (unspecified)
 //   side:       "paternal" | "maternal" | "both"
-//   generation: 1 = great-grandparents of Oupa Munashe Muchenga (Sekuru Muzungu Dyoko / Vhorogonya Muchenga)
+//   generation: 1 = great-grandparents of Oupa Munashe Muchenga (Vhorogonya Muchenga / Sekuru Muzungu Dyoko / Sekuru Chimvuri);
+//               0 = the one generation above them
 //
 // Every relationship must be listed on BOTH people (parent <-> child, spouse <-> spouse).
 // After editing, run:  node validate.mjs

@@ -1,10 +1,11 @@
-// Unified Muchenga (paternal) + Dyoko/Aswel (maternal) family dataset.
+// Unified Muchenga (paternal) + Dyoko/Aswel and Chimvuri (maternal) family dataset.
 //
 // Schema: { id, data: { name, nickname, gender, deceased, side, generation, branch, location, notes },
 //           rels: { parents: [], spouses: [], children: [] } }
 //   gender:     "M" | "F" | null (unspecified)
 //   side:       "paternal" | "maternal" | "both"
-//   generation: 1 = great-grandparents of Oupa Munashe Muchenga (Sekuru Muzungu Dyoko / Vhorogonya Muchenga)
+//   generation: 1 = great-grandparents of Oupa Munashe Muchenga (Vhorogonya Muchenga / Sekuru Muzungu Dyoko / Sekuru Chimvuri);
+//               0 = the one generation above them
 //
 // Every relationship must be listed on BOTH people (parent <-> child, spouse <-> spouse).
 // After editing, run:  node validate.mjs
@@ -95,12 +96,12 @@ export const familyData = [
   },
   {
     id: "g2_jane",
-    data: {"name": "Jane Chimvuri", "nickname": "", "gender": "F", "deceased": false, "side": "maternal", "generation": 2, "branch": "Aswel Malunga's Line", "location": "", "notes": "Wife of Aswel Malunga."},
-    rels: {"parents": [], "spouses": ["g2_aswel", "g2_jane_partner"], "children": ["g3_cephas", "g3_eric", "g3_mary", "g3_paradzai", "g3_lucia", "g3_wilson", "g3_jonathan", "g3_eunice"]}
+    data: {"name": "Jane Chimvuri", "nickname": "", "gender": "F", "deceased": true, "side": "maternal", "generation": 2, "branch": "Aswel Malunga's Line", "location": "", "notes": "Third-born of Sekuru Chimvuri (Chimupepe) and Gogo Kutsenga, and the link between the Chimvuri and Dyoko families. Wife of Aswel Malunga."},
+    rels: {"parents": ["g1_chimvuri", "g1_kutsenga"], "spouses": ["g2_aswel", "g2_jane_partner"], "children": ["g3_cephas", "g3_eric", "g3_mary", "g3_paradzai", "g3_lucia", "g3_wilson", "g3_jonathan", "g3_eunice"]}
   },
   {
     id: "g2_jane_partner",
-    data: {"name": "First Partner (Name Unknown)", "nickname": "", "gender": "M", "deceased": false, "side": "maternal", "generation": 2, "branch": "Aswel Malunga's Line", "location": "", "notes": "Jane Chimvuri's partner before Aswel Malunga, and father of Cephas Kadango. Cephas's surname suggests he was a Kadango."},
+    data: {"name": "Kadango", "nickname": "", "gender": "M", "deceased": false, "side": "maternal", "generation": 2, "branch": "Aswel Malunga's Line", "location": "", "notes": "Jane Chimvuri's partner before Aswel Malunga, and father of Cephas Kadango. First name not recorded."},
     rels: {"parents": [], "spouses": ["g2_jane"], "children": ["g3_cephas"]}
   },
   {
@@ -736,7 +737,7 @@ export const familyData = [
   {
     id: "g3_clifford",
     data: {"name": "Clifford Munyame", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 3, "branch": "Clever's Line", "location": "", "notes": ""},
-    rels: {"parents": ["g2_clever", "g2_serina"], "spouses": [], "children": []}
+    rels: {"parents": ["g2_clever", "g2_serina"], "spouses": ["g3_clifford_sp"], "children": ["g4_sally_munyame", "g4_brighton_munyame", "g4_sharon_munyame"]}
   },
   {
     id: "g3_semwa",
@@ -747,6 +748,51 @@ export const familyData = [
     id: "g3_serina_dau",
     data: {"name": "Daughter (Name Unknown)", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 3, "branch": "Clever's Line", "location": "", "notes": "Daughter of Clever Muchenga and Serina Mbadzo."},
     rels: {"parents": ["g2_clever", "g2_serina"], "spouses": [], "children": []}
+  },
+  {
+    id: "g3_clifford_sp",
+    data: {"name": "Spouse (Name Unknown)", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 3, "branch": "Clever's Line", "location": "", "notes": "Wife of Clifford Munyame."},
+    rels: {"parents": [], "spouses": ["g3_clifford"], "children": ["g4_sally_munyame", "g4_brighton_munyame", "g4_sharon_munyame"]}
+  },
+  {
+    id: "g4_sally_munyame",
+    data: {"name": "Sally Munyame", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Clever's Line", "location": "", "notes": "Married, with 2 children."},
+    rels: {"parents": ["g3_clifford", "g3_clifford_sp"], "spouses": ["g4_sally_munyame_sp"], "children": ["g5_clifford_sally", "g5_sally_son2"]}
+  },
+  {
+    id: "g4_sally_munyame_sp",
+    data: {"name": "Spouse (Name Unknown)", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Clever's Line", "location": "", "notes": "Husband of Sally Munyame."},
+    rels: {"parents": [], "spouses": ["g4_sally_munyame"], "children": ["g5_clifford_sally", "g5_sally_son2"]}
+  },
+  {
+    id: "g5_clifford_sally",
+    data: {"name": "Clifford", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 5, "branch": "Clever's Line", "location": "", "notes": "Son of Sally Munyame."},
+    rels: {"parents": ["g4_sally_munyame", "g4_sally_munyame_sp"], "spouses": [], "children": []}
+  },
+  {
+    id: "g5_sally_son2",
+    data: {"name": "Son (Name Unknown)", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 5, "branch": "Clever's Line", "location": "", "notes": "Son of Sally Munyame."},
+    rels: {"parents": ["g4_sally_munyame", "g4_sally_munyame_sp"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_brighton_munyame",
+    data: {"name": "Brighton Munyame", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Clever's Line", "location": "", "notes": "Married, with 1 child."},
+    rels: {"parents": ["g3_clifford", "g3_clifford_sp"], "spouses": ["g4_brighton_munyame_sp"], "children": ["g5_brighton_child1"]}
+  },
+  {
+    id: "g4_brighton_munyame_sp",
+    data: {"name": "Spouse (Name Unknown)", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Clever's Line", "location": "", "notes": "Wife of Brighton Munyame."},
+    rels: {"parents": [], "spouses": ["g4_brighton_munyame"], "children": ["g5_brighton_child1"]}
+  },
+  {
+    id: "g5_brighton_child1",
+    data: {"name": "Child (Name Unknown)", "nickname": "", "gender": null, "deceased": false, "side": "paternal", "generation": 5, "branch": "Clever's Line", "location": "", "notes": "Child of Brighton Munyame."},
+    rels: {"parents": ["g4_brighton_munyame", "g4_brighton_munyame_sp"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_sharon_munyame",
+    data: {"name": "Sharon Munyame", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Clever's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g3_clifford", "g3_clifford_sp"], "spouses": [], "children": []}
   },
   {
     id: "g2_matemba",
@@ -1202,5 +1248,545 @@ export const familyData = [
     id: "g5_boy",
     data: {"name": "Boy", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 5, "branch": "Clever's Line", "location": "", "notes": ""},
     rels: {"parents": ["g4_patricia_lisa", "g4_marange"], "spouses": [], "children": []}
+  },
+  {
+    id: "g0_chimvuri_father",
+    data: {"name": "Father (Name Unknown)", "nickname": "", "gender": "M", "deceased": false, "side": "maternal", "generation": 0, "branch": "Chimvuri Roots", "location": "", "notes": "Father of Sekuru Chimvuri (Chimupepe), Machipisa, Zhirimita and one more child. His name isn't recorded; he is here so the brothers and sisters link together. Their birth order isn't known."},
+    rels: {"parents": [], "spouses": [], "children": ["g1_chimvuri", "g1_machipisa", "g1_zhirimita", "g1_chimvuri_sibling"]}
+  },
+  {
+    id: "g1_chimvuri",
+    data: {"name": "Sekuru Chimvuri", "nickname": "Chimupepe", "gender": "M", "deceased": true, "side": "maternal", "generation": 1, "branch": "Chimvuri Roots", "location": "", "notes": "Patriarch of the Chimvuri (maternal) lineage and father of Jane Chimvuri. Had 3 siblings including Machipisa, Zhirimita, and another sibling."},
+    rels: {"parents": ["g0_chimvuri_father"], "spouses": ["g1_kutsenga"], "children": ["g2_amai_mai_dori", "g2_chinai", "g2_jane", "g2_barbra", "g2_selina", "g2_elson", "g2_loveness", "g2_chimvuri_child8", "g2_chimvuri_child9", "g2_bob", "g2_chimvuri_child11", "g2_chimvuri_child12"]}
+  },
+  {
+    id: "g1_kutsenga",
+    data: {"name": "Gogo Kutsenga", "nickname": "", "gender": "F", "deceased": true, "side": "maternal", "generation": 1, "branch": "Chimvuri Roots", "location": "", "notes": "Wife of Sekuru Chimvuri (Chimupepe) and mother of their 12 children. Had a sister, Chinyenye."},
+    rels: {"parents": [], "spouses": ["g1_chimvuri"], "children": ["g2_amai_mai_dori", "g2_chinai", "g2_jane", "g2_barbra", "g2_selina", "g2_elson", "g2_loveness", "g2_chimvuri_child8", "g2_chimvuri_child9", "g2_bob", "g2_chimvuri_child11", "g2_chimvuri_child12"]}
+  },
+  {
+    id: "g1_machipisa",
+    data: {"name": "Machipisa Chimvuri", "nickname": "", "gender": "M", "deceased": true, "side": "maternal", "generation": 1, "branch": "Machipisa's Line", "location": "", "notes": "Brother of Sekuru Chimvuri (Chimupepe). Married Chinyenye, sister of Gogo Kutsenga."},
+    rels: {"parents": ["g0_chimvuri_father"], "spouses": ["g1_chinyenye"], "children": ["g2_naison", "g2_mai_dadi", "g2_farai", "g2_dudzai", "g2_pera", "g2_kudakwashe"]}
+  },
+  {
+    id: "g1_chinyenye",
+    data: {"name": "Chinyenye", "nickname": "", "gender": "F", "deceased": true, "side": "maternal", "generation": 1, "branch": "Machipisa's Line", "location": "", "notes": "Gogo Kutsenga's sister and wife of Machipisa Chimvuri."},
+    rels: {"parents": [], "spouses": ["g1_machipisa"], "children": ["g2_naison", "g2_mai_dadi", "g2_farai", "g2_dudzai", "g2_pera", "g2_kudakwashe", "g2_causemore"]}
+  },
+  {
+    id: "g1_zhirimita",
+    data: {"name": "Zhirimita Chimvuri", "nickname": "", "gender": "F", "deceased": true, "side": "maternal", "generation": 1, "branch": "Zhirimita's Line", "location": "", "notes": "Sister of Sekuru Chimvuri (Chimupepe)."},
+    rels: {"parents": ["g0_chimvuri_father"], "spouses": ["g1_chavhungama"], "children": ["g2_dr_chavhungama", "g2_zhirimita_child2", "g2_mai_stella", "g2_sekuru_tom", "g2_zhirimita_son5"]}
+  },
+  {
+    id: "g1_chavhungama",
+    data: {"name": "Chavhungama", "nickname": "", "gender": "M", "deceased": false, "side": "maternal", "generation": 1, "branch": "Zhirimita's Line", "location": "", "notes": "Husband of Zhirimita Chimvuri. Had a sister, Gogo Ferenenga."},
+    rels: {"parents": [], "spouses": ["g1_zhirimita"], "children": ["g2_dr_chavhungama", "g2_zhirimita_child2", "g2_mai_stella", "g2_sekuru_tom", "g2_zhirimita_son5"]}
+  },
+  {
+    id: "g1_chimvuri_sibling",
+    data: {"name": "Sibling (Name Unknown)", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 1, "branch": "Chimvuri Roots", "location": "", "notes": "The third sibling of Sekuru Chimvuri (Chimupepe), besides Machipisa and Zhirimita."},
+    rels: {"parents": ["g0_chimvuri_father"], "spouses": [], "children": []}
+  },
+  {
+    id: "g2_amai_mai_dori",
+    data: {"name": "Amai va Mai Dori", "nickname": "", "gender": "F", "deceased": true, "side": "maternal", "generation": 2, "branch": "Amai va Mai Dori's Line", "location": "", "notes": "Firstborn of Sekuru Chimvuri and Gogo Kutsenga. Her own name isn't recorded; she is known as the mother of Mai Dori (Ekenia)."},
+    rels: {"parents": ["g1_chimvuri", "g1_kutsenga"], "spouses": ["g2_amai_mai_dori_sp"], "children": ["g3_steven_john", "g3_ekenia"]}
+  },
+  {
+    id: "g2_amai_mai_dori_sp",
+    data: {"name": "Spouse (Name Unknown)", "nickname": "", "gender": "M", "deceased": true, "side": "maternal", "generation": 2, "branch": "Amai va Mai Dori's Line", "location": "", "notes": "Husband of Amai va Mai Dori."},
+    rels: {"parents": [], "spouses": ["g2_amai_mai_dori"], "children": ["g3_steven_john", "g3_ekenia"]}
+  },
+  {
+    id: "g2_chinai",
+    data: {"name": "Chinai Chimvuri", "nickname": "Sekuru Chinai", "gender": "M", "deceased": true, "side": "maternal", "generation": 2, "branch": "Chinai's Line", "location": "", "notes": "Second-born of Sekuru Chimvuri and Gogo Kutsenga."},
+    rels: {"parents": ["g1_chimvuri", "g1_kutsenga"], "spouses": ["g2_chinai_sp"], "children": ["g3_manyowa", "g3_irene_chimvuri", "g3_samuel_chimvuri", "g3_matita", "g3_grace_chimvuri", "g3_chinai_child6"]}
+  },
+  {
+    id: "g2_chinai_sp",
+    data: {"name": "Spouse (Name Unknown)", "nickname": "", "gender": "F", "deceased": true, "side": "maternal", "generation": 2, "branch": "Chinai's Line", "location": "", "notes": "Wife of Chinai Chimvuri (Sekuru Chinai)."},
+    rels: {"parents": [], "spouses": ["g2_chinai"], "children": ["g3_manyowa", "g3_irene_chimvuri", "g3_samuel_chimvuri", "g3_matita", "g3_grace_chimvuri", "g3_chinai_child6"]}
+  },
+  {
+    id: "g2_barbra",
+    data: {"name": "Barbra Chimvuri", "nickname": "Gogo Nyakuro / Mai Nyakuro", "gender": "F", "deceased": true, "side": "maternal", "generation": 2, "branch": "Barbra's Line (Kasinamunda)", "location": "", "notes": "Fourth-born of Sekuru Chimvuri and Gogo Kutsenga. She and Kasinamunda had 8 children."},
+    rels: {"parents": ["g1_chimvuri", "g1_kutsenga"], "spouses": ["g2_kasinamunda"], "children": ["g3_samson_kasinamunda", "g3_tendai_anna", "g3_olivia_kasinamunda", "g3_revesai", "g3_fungai", "g3_tichaona", "g3_nyakuro_emerson", "g3_rose_kasinamunda"]}
+  },
+  {
+    id: "g2_kasinamunda",
+    data: {"name": "Kasinamunda", "nickname": "", "gender": "M", "deceased": true, "side": "maternal", "generation": 2, "branch": "Barbra's Line (Kasinamunda)", "location": "", "notes": "Husband of Barbra Chimvuri; first name not recorded."},
+    rels: {"parents": [], "spouses": ["g2_barbra"], "children": ["g3_samson_kasinamunda", "g3_tendai_anna", "g3_olivia_kasinamunda", "g3_revesai", "g3_fungai", "g3_tichaona", "g3_nyakuro_emerson", "g3_rose_kasinamunda"]}
+  },
+  {
+    id: "g2_selina",
+    data: {"name": "Selina Chimvuri", "nickname": "Gogo Mai Raphael", "gender": "F", "deceased": true, "side": "maternal", "generation": 2, "branch": "Chimvuri Roots", "location": "Guruve", "notes": "Fifth-born of Sekuru Chimvuri and Gogo Kutsenga."},
+    rels: {"parents": ["g1_chimvuri", "g1_kutsenga"], "spouses": [], "children": []}
+  },
+  {
+    id: "g2_elson",
+    data: {"name": "Elson Chimvuri", "nickname": "Sekuru Elson", "gender": "M", "deceased": false, "side": "maternal", "generation": 2, "branch": "Chimvuri Roots", "location": "", "notes": "Sixth-born of Sekuru Chimvuri and Gogo Kutsenga."},
+    rels: {"parents": ["g1_chimvuri", "g1_kutsenga"], "spouses": [], "children": []}
+  },
+  {
+    id: "g2_loveness",
+    data: {"name": "Loveness Chimvuri", "nickname": "Gogo Mudzingwa", "gender": "F", "deceased": true, "side": "maternal", "generation": 2, "branch": "Loveness's Line (Mudzingwa)", "location": "", "notes": "Seventh-born of Sekuru Chimvuri and Gogo Kutsenga. Married John Mudzingwa, and after John passed away, his brother Philemon Mudzingwa (kugara nhaka). Her seven children are John's."},
+    rels: {"parents": ["g1_chimvuri", "g1_kutsenga"], "spouses": ["g2_john_mudzingwa", "g2_philemon_mudzingwa"], "children": ["g3_jesse_mudzingwa", "g3_lina", "g3_stembi", "g3_dumisani", "g3_prisca", "g3_sbongile", "g3_zandile"]}
+  },
+  {
+    id: "g2_john_mudzingwa",
+    data: {"name": "John Mudzingwa", "nickname": "", "gender": "M", "deceased": true, "side": "maternal", "generation": 2, "branch": "Loveness's Line (Mudzingwa)", "location": "", "notes": "First husband of Loveness Chimvuri and father of her seven children."},
+    rels: {"parents": [], "spouses": ["g2_loveness"], "children": ["g3_jesse_mudzingwa", "g3_lina", "g3_stembi", "g3_dumisani", "g3_prisca", "g3_sbongile", "g3_zandile"]}
+  },
+  {
+    id: "g2_philemon_mudzingwa",
+    data: {"name": "Philemon Mudzingwa", "nickname": "", "gender": "M", "deceased": false, "side": "maternal", "generation": 2, "branch": "Loveness's Line (Mudzingwa)", "location": "", "notes": "Brother to John Mudzingwa; married Loveness after John passed away; had his own children from a prior relationship including a son named John, and had no children with Loveness"},
+    rels: {"parents": [], "spouses": ["g2_loveness"], "children": []}
+  },
+  {
+    id: "g2_chimvuri_child8",
+    data: {"name": "Child 8 (Name Unknown)", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 2, "branch": "Chimvuri Roots", "location": "", "notes": "8th-born child of Sekuru Chimvuri and Gogo Kutsenga."},
+    rels: {"parents": ["g1_chimvuri", "g1_kutsenga"], "spouses": [], "children": []}
+  },
+  {
+    id: "g2_chimvuri_child9",
+    data: {"name": "Child 9 (Name Unknown)", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 2, "branch": "Chimvuri Roots", "location": "", "notes": "9th-born child of Sekuru Chimvuri and Gogo Kutsenga."},
+    rels: {"parents": ["g1_chimvuri", "g1_kutsenga"], "spouses": [], "children": []}
+  },
+  {
+    id: "g2_bob",
+    data: {"name": "Bob Chimvuri", "nickname": "Sekuru Bob 10", "gender": "M", "deceased": false, "side": "maternal", "generation": 2, "branch": "Chimvuri Roots", "location": "", "notes": "Nicknamed Bob 10 as the 10th born in the family"},
+    rels: {"parents": ["g1_chimvuri", "g1_kutsenga"], "spouses": [], "children": []}
+  },
+  {
+    id: "g2_chimvuri_child11",
+    data: {"name": "Child 11 (Name Unknown)", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 2, "branch": "Chimvuri Roots", "location": "", "notes": "11th-born child of Sekuru Chimvuri and Gogo Kutsenga."},
+    rels: {"parents": ["g1_chimvuri", "g1_kutsenga"], "spouses": [], "children": []}
+  },
+  {
+    id: "g2_chimvuri_child12",
+    data: {"name": "Child 12 (Name Unknown)", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 2, "branch": "Chimvuri Roots", "location": "", "notes": "12th-born child of Sekuru Chimvuri and Gogo Kutsenga."},
+    rels: {"parents": ["g1_chimvuri", "g1_kutsenga"], "spouses": [], "children": []}
+  },
+  {
+    id: "g2_naison",
+    data: {"name": "Naison Chimvuri", "nickname": "", "gender": "M", "deceased": false, "side": "maternal", "generation": 2, "branch": "Machipisa's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g1_machipisa", "g1_chinyenye"], "spouses": [], "children": []}
+  },
+  {
+    id: "g2_mai_dadi",
+    data: {"name": "Mai Dadi Chimvuri", "nickname": "", "gender": "F", "deceased": false, "side": "maternal", "generation": 2, "branch": "Machipisa's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g1_machipisa", "g1_chinyenye"], "spouses": [], "children": []}
+  },
+  {
+    id: "g2_farai",
+    data: {"name": "Farai Chimvuri", "nickname": "Gogo Chindove", "gender": "F", "deceased": false, "side": "maternal", "generation": 2, "branch": "Machipisa's Line", "location": "", "notes": "Married Samuel Chindove; they had 7 children."},
+    rels: {"parents": ["g1_machipisa", "g1_chinyenye"], "spouses": ["g2_samuel_chindove"], "children": ["g3_jimmy_chindove", "g3_stanley_chindove", "g3_sheila_chindove", "g3_albert_chindove", "g3_andrew_chindove", "g3_malvin_chindove", "g3_kareb_chindove"]}
+  },
+  {
+    id: "g2_samuel_chindove",
+    data: {"name": "Samuel Chindove", "nickname": "", "gender": "M", "deceased": true, "side": "maternal", "generation": 2, "branch": "Machipisa's Line", "location": "", "notes": "Husband of Farai Chimvuri (Gogo Chindove)."},
+    rels: {"parents": [], "spouses": ["g2_farai"], "children": ["g3_jimmy_chindove", "g3_stanley_chindove", "g3_sheila_chindove", "g3_albert_chindove", "g3_andrew_chindove", "g3_malvin_chindove", "g3_kareb_chindove"]}
+  },
+  {
+    id: "g2_dudzai",
+    data: {"name": "Dudzai Chimvuri", "nickname": "", "gender": "F", "deceased": false, "side": "maternal", "generation": 2, "branch": "Machipisa's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g1_machipisa", "g1_chinyenye"], "spouses": [], "children": []}
+  },
+  {
+    id: "g2_pera",
+    data: {"name": "Pera Chimvuri", "nickname": "", "gender": "F", "deceased": false, "side": "maternal", "generation": 2, "branch": "Machipisa's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g1_machipisa", "g1_chinyenye"], "spouses": [], "children": []}
+  },
+  {
+    id: "g2_kudakwashe",
+    data: {"name": "Kudakwashe Chimvuri", "nickname": "", "gender": "M", "deceased": false, "side": "maternal", "generation": 2, "branch": "Machipisa's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g1_machipisa", "g1_chinyenye"], "spouses": [], "children": []}
+  },
+  {
+    id: "g2_causemore",
+    data: {"name": "Causemore Trouble", "nickname": "", "gender": "M", "deceased": false, "side": "maternal", "generation": 2, "branch": "Machipisa's Line", "location": "", "notes": "Stepson. Listed as Machipisa Chimvuri's stepson, so he is linked to Chinyenye only (his surname suggests a different father). If he was Machipisa's son from another relationship, move the link to Machipisa."},
+    rels: {"parents": ["g1_chinyenye"], "spouses": [], "children": []}
+  },
+  {
+    id: "g3_jimmy_chindove",
+    data: {"name": "Jimmy Chindove", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 3, "branch": "Machipisa's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g2_farai", "g2_samuel_chindove"], "spouses": [], "children": []}
+  },
+  {
+    id: "g3_stanley_chindove",
+    data: {"name": "Stanley Chindove", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 3, "branch": "Machipisa's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g2_farai", "g2_samuel_chindove"], "spouses": [], "children": []}
+  },
+  {
+    id: "g3_sheila_chindove",
+    data: {"name": "Sheila Chindove", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 3, "branch": "Machipisa's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g2_farai", "g2_samuel_chindove"], "spouses": [], "children": []}
+  },
+  {
+    id: "g3_albert_chindove",
+    data: {"name": "Albert Chindove", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 3, "branch": "Machipisa's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g2_farai", "g2_samuel_chindove"], "spouses": [], "children": []}
+  },
+  {
+    id: "g3_andrew_chindove",
+    data: {"name": "Andrew Chindowe", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 3, "branch": "Machipisa's Line", "location": "", "notes": "Spelled \"Chindowe\" in the family record."},
+    rels: {"parents": ["g2_farai", "g2_samuel_chindove"], "spouses": [], "children": []}
+  },
+  {
+    id: "g3_malvin_chindove",
+    data: {"name": "Malvin Chindove", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 3, "branch": "Machipisa's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g2_farai", "g2_samuel_chindove"], "spouses": [], "children": []}
+  },
+  {
+    id: "g3_kareb_chindove",
+    data: {"name": "Kareb Chindove", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 3, "branch": "Machipisa's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g2_farai", "g2_samuel_chindove"], "spouses": [], "children": []}
+  },
+  {
+    id: "g2_dr_chavhungama",
+    data: {"name": "Dr Chavhungama", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 2, "branch": "Zhirimita's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g1_zhirimita", "g1_chavhungama"], "spouses": [], "children": []}
+  },
+  {
+    id: "g2_zhirimita_child2",
+    data: {"name": "Child (Name Unknown)", "nickname": "Teacher in Glenview", "gender": null, "deceased": false, "side": "maternal", "generation": 2, "branch": "Zhirimita's Line", "location": "Glenview", "notes": "A teacher in Glenview."},
+    rels: {"parents": ["g1_zhirimita", "g1_chavhungama"], "spouses": [], "children": []}
+  },
+  {
+    id: "g2_mai_stella",
+    data: {"name": "Mai Stella", "nickname": "", "gender": "F", "deceased": false, "side": "maternal", "generation": 2, "branch": "Zhirimita's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g1_zhirimita", "g1_chavhungama"], "spouses": [], "children": []}
+  },
+  {
+    id: "g2_sekuru_tom",
+    data: {"name": "Sekuru Tom", "nickname": "", "gender": "M", "deceased": false, "side": "maternal", "generation": 2, "branch": "Zhirimita's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g1_zhirimita", "g1_chavhungama"], "spouses": [], "children": []}
+  },
+  {
+    id: "g2_zhirimita_son5",
+    data: {"name": "Son (Name Unknown)", "nickname": "Sekuru vekuChinhoyi", "gender": "M", "deceased": false, "side": "maternal", "generation": 2, "branch": "Zhirimita's Line", "location": "Chinhoyi", "notes": "Known as Sekuru vekuChinhoyi."},
+    rels: {"parents": ["g1_zhirimita", "g1_chavhungama"], "spouses": [], "children": []}
+  },
+  {
+    id: "g3_steven_john",
+    data: {"name": "Steven John", "nickname": "Ntsomba", "gender": "M", "deceased": true, "side": "maternal", "generation": 3, "branch": "Amai va Mai Dori's Line", "location": "", "notes": "He and his wife had 4 children."},
+    rels: {"parents": ["g2_amai_mai_dori", "g2_amai_mai_dori_sp"], "spouses": ["g3_steven_john_sp"], "children": ["g4_jesse_steven", "g4_steven_john_child2", "g4_steven_john_child3", "g4_steven_john_child4"]}
+  },
+  {
+    id: "g3_steven_john_sp",
+    data: {"name": "Spouse (Name Unknown)", "nickname": "", "gender": "F", "deceased": false, "side": "maternal", "generation": 3, "branch": "Amai va Mai Dori's Line", "location": "", "notes": "Wife of Steven John (Ntsomba)."},
+    rels: {"parents": [], "spouses": ["g3_steven_john"], "children": ["g4_jesse_steven", "g4_steven_john_child2", "g4_steven_john_child3", "g4_steven_john_child4"]}
+  },
+  {
+    id: "g3_ekenia",
+    data: {"name": "Ekenia", "nickname": "Mai Dori", "gender": "F", "deceased": false, "side": "maternal", "generation": 3, "branch": "Amai va Mai Dori's Line", "location": "", "notes": "Married into the Mateaus family; they had 6 children."},
+    rels: {"parents": ["g2_amai_mai_dori", "g2_amai_mai_dori_sp"], "spouses": ["g3_mateaus"], "children": ["g4_dorothy_mateaus", "g4_catherine_mateaus", "g4_gloria", "g4_ekenia_child4", "g4_ekenia_child5", "g4_ekenia_child6"]}
+  },
+  {
+    id: "g3_mateaus",
+    data: {"name": "Mateaus", "nickname": "", "gender": "M", "deceased": false, "side": "maternal", "generation": 3, "branch": "Amai va Mai Dori's Line", "location": "", "notes": "Ekenia's husband, from the Mateaus family; first name not recorded."},
+    rels: {"parents": [], "spouses": ["g3_ekenia"], "children": ["g4_dorothy_mateaus", "g4_catherine_mateaus", "g4_gloria", "g4_ekenia_child4", "g4_ekenia_child5", "g4_ekenia_child6"]}
+  },
+  {
+    id: "g4_jesse_steven",
+    data: {"name": "Jesse", "nickname": "Mai MaTwins", "gender": "F", "deceased": false, "side": "maternal", "generation": 4, "branch": "Amai va Mai Dori's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g3_steven_john", "g3_steven_john_sp"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_steven_john_child2",
+    data: {"name": "Child 2 (Name Unknown)", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 4, "branch": "Amai va Mai Dori's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g3_steven_john", "g3_steven_john_sp"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_steven_john_child3",
+    data: {"name": "Child 3 (Name Unknown)", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 4, "branch": "Amai va Mai Dori's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g3_steven_john", "g3_steven_john_sp"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_steven_john_child4",
+    data: {"name": "Child 4 (Name Unknown)", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 4, "branch": "Amai va Mai Dori's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g3_steven_john", "g3_steven_john_sp"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_dorothy_mateaus",
+    data: {"name": "Dorothy", "nickname": "", "gender": "F", "deceased": false, "side": "maternal", "generation": 4, "branch": "Amai va Mai Dori's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g3_ekenia", "g3_mateaus"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_catherine_mateaus",
+    data: {"name": "Catherine", "nickname": "", "gender": "F", "deceased": false, "side": "maternal", "generation": 4, "branch": "Amai va Mai Dori's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g3_ekenia", "g3_mateaus"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_gloria",
+    data: {"name": "Gloria", "nickname": "Mai Chibwe", "gender": "F", "deceased": false, "side": "maternal", "generation": 4, "branch": "Amai va Mai Dori's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g3_ekenia", "g3_mateaus"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_ekenia_child4",
+    data: {"name": "Child 4 (Name Unknown)", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 4, "branch": "Amai va Mai Dori's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g3_ekenia", "g3_mateaus"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_ekenia_child5",
+    data: {"name": "Child 5 (Name Unknown)", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 4, "branch": "Amai va Mai Dori's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g3_ekenia", "g3_mateaus"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_ekenia_child6",
+    data: {"name": "Child 6 (Name Unknown)", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 4, "branch": "Amai va Mai Dori's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g3_ekenia", "g3_mateaus"], "spouses": [], "children": []}
+  },
+  {
+    id: "g3_manyowa",
+    data: {"name": "Manyowa Chimvuri", "nickname": "", "gender": "M", "deceased": false, "side": "maternal", "generation": 3, "branch": "Chinai's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g2_chinai", "g2_chinai_sp"], "spouses": ["g3_manyowa_sp"], "children": ["g4_tawanda_chimvuri", "g4_memory_chimvuri"]}
+  },
+  {
+    id: "g3_manyowa_sp",
+    data: {"name": "Spouse (Name Unknown)", "nickname": "", "gender": "F", "deceased": false, "side": "maternal", "generation": 3, "branch": "Chinai's Line", "location": "", "notes": "Wife of Manyowa Chimvuri."},
+    rels: {"parents": [], "spouses": ["g3_manyowa"], "children": ["g4_tawanda_chimvuri", "g4_memory_chimvuri"]}
+  },
+  {
+    id: "g3_irene_chimvuri",
+    data: {"name": "Irene Chimvuri", "nickname": "", "gender": "F", "deceased": false, "side": "maternal", "generation": 3, "branch": "Chinai's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g2_chinai", "g2_chinai_sp"], "spouses": ["g3_irene_chimvuri_sp"], "children": ["g4_tsitsi_irene", "g4_tadiwa_irene"]}
+  },
+  {
+    id: "g3_irene_chimvuri_sp",
+    data: {"name": "Spouse (Name Unknown)", "nickname": "", "gender": "M", "deceased": false, "side": "maternal", "generation": 3, "branch": "Chinai's Line", "location": "", "notes": "Husband of Irene Chimvuri."},
+    rels: {"parents": [], "spouses": ["g3_irene_chimvuri"], "children": ["g4_tsitsi_irene", "g4_tadiwa_irene"]}
+  },
+  {
+    id: "g3_samuel_chimvuri",
+    data: {"name": "Samuel Chimvuri", "nickname": "", "gender": "M", "deceased": false, "side": "maternal", "generation": 3, "branch": "Chinai's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g2_chinai", "g2_chinai_sp"], "spouses": ["g3_samuel_chimvuri_sp"], "children": ["g4_samuel_junior", "g4_irene_samuel"]}
+  },
+  {
+    id: "g3_samuel_chimvuri_sp",
+    data: {"name": "Spouse (Name Unknown)", "nickname": "", "gender": "F", "deceased": false, "side": "maternal", "generation": 3, "branch": "Chinai's Line", "location": "", "notes": "Wife of Samuel Chimvuri."},
+    rels: {"parents": [], "spouses": ["g3_samuel_chimvuri"], "children": ["g4_samuel_junior", "g4_irene_samuel"]}
+  },
+  {
+    id: "g3_matita",
+    data: {"name": "Matita Chimvuri", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 3, "branch": "Chinai's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g2_chinai", "g2_chinai_sp"], "spouses": [], "children": []}
+  },
+  {
+    id: "g3_grace_chimvuri",
+    data: {"name": "Grace Chimvuri", "nickname": "", "gender": "F", "deceased": false, "side": "maternal", "generation": 3, "branch": "Chinai's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g2_chinai", "g2_chinai_sp"], "spouses": ["g3_grace_chimvuri_sp"], "children": ["g4_aaron"]}
+  },
+  {
+    id: "g3_grace_chimvuri_sp",
+    data: {"name": "Spouse (Name Unknown)", "nickname": "", "gender": "M", "deceased": false, "side": "maternal", "generation": 3, "branch": "Chinai's Line", "location": "", "notes": "Husband of Grace Chimvuri."},
+    rels: {"parents": [], "spouses": ["g3_grace_chimvuri"], "children": ["g4_aaron"]}
+  },
+  {
+    id: "g3_chinai_child6",
+    data: {"name": "Child 6 (Name Unknown)", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 3, "branch": "Chinai's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g2_chinai", "g2_chinai_sp"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_tawanda_chimvuri",
+    data: {"name": "Tawanda Chimvuri", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 4, "branch": "Chinai's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g3_manyowa", "g3_manyowa_sp"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_memory_chimvuri",
+    data: {"name": "Memory Chimvuri", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 4, "branch": "Chinai's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g3_manyowa", "g3_manyowa_sp"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_tsitsi_irene",
+    data: {"name": "Tsitsi", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 4, "branch": "Chinai's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g3_irene_chimvuri", "g3_irene_chimvuri_sp"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_tadiwa_irene",
+    data: {"name": "Tadiwa", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 4, "branch": "Chinai's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g3_irene_chimvuri", "g3_irene_chimvuri_sp"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_samuel_junior",
+    data: {"name": "Samuel Junior Chimvuri", "nickname": "", "gender": "M", "deceased": false, "side": "maternal", "generation": 4, "branch": "Chinai's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g3_samuel_chimvuri", "g3_samuel_chimvuri_sp"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_irene_samuel",
+    data: {"name": "Irene Chimvuri", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 4, "branch": "Chinai's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g3_samuel_chimvuri", "g3_samuel_chimvuri_sp"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_aaron",
+    data: {"name": "Aaron", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 4, "branch": "Chinai's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g3_grace_chimvuri", "g3_grace_chimvuri_sp"], "spouses": [], "children": []}
+  },
+  {
+    id: "g3_samson_kasinamunda",
+    data: {"name": "Samson Kasinamunda", "nickname": "", "gender": "M", "deceased": false, "side": "maternal", "generation": 3, "branch": "Barbra's Line (Kasinamunda)", "location": "", "notes": ""},
+    rels: {"parents": ["g2_barbra", "g2_kasinamunda"], "spouses": [], "children": []}
+  },
+  {
+    id: "g3_tendai_anna",
+    data: {"name": "Tendai Anna Kasinamunda", "nickname": "", "gender": "F", "deceased": false, "side": "maternal", "generation": 3, "branch": "Barbra's Line (Kasinamunda)", "location": "", "notes": ""},
+    rels: {"parents": ["g2_barbra", "g2_kasinamunda"], "spouses": ["g3_zuze"], "children": ["g4_florence_zuze", "g4_jimmy_zuze", "g4_hazvinei_zuze", "g4_stewart_zuze"]}
+  },
+  {
+    id: "g3_zuze",
+    data: {"name": "Zuze", "nickname": "", "gender": "M", "deceased": false, "side": "maternal", "generation": 3, "branch": "Barbra's Line (Kasinamunda)", "location": "", "notes": "Husband of Tendai Anna Kasinamunda; first name not recorded."},
+    rels: {"parents": [], "spouses": ["g3_tendai_anna"], "children": ["g4_florence_zuze", "g4_jimmy_zuze", "g4_hazvinei_zuze", "g4_stewart_zuze"]}
+  },
+  {
+    id: "g3_olivia_kasinamunda",
+    data: {"name": "Olivia Kasinamunda", "nickname": "", "gender": "F", "deceased": false, "side": "maternal", "generation": 3, "branch": "Barbra's Line (Kasinamunda)", "location": "", "notes": ""},
+    rels: {"parents": ["g2_barbra", "g2_kasinamunda"], "spouses": [], "children": []}
+  },
+  {
+    id: "g3_revesai",
+    data: {"name": "Revesai Clara Kasinamunda", "nickname": "", "gender": "F", "deceased": false, "side": "maternal", "generation": 3, "branch": "Barbra's Line (Kasinamunda)", "location": "", "notes": "She and Chateta had 4 children."},
+    rels: {"parents": ["g2_barbra", "g2_kasinamunda"], "spouses": ["g3_chateta"], "children": ["g4_edo_kasinamunda", "g4_nkomo_chateta", "g4_karizhe_chateta", "g4_chateta_child4"]}
+  },
+  {
+    id: "g3_chateta",
+    data: {"name": "Chateta", "nickname": "", "gender": "M", "deceased": false, "side": "maternal", "generation": 3, "branch": "Barbra's Line (Kasinamunda)", "location": "", "notes": "Husband of Revesai Clara Kasinamunda; first name not recorded."},
+    rels: {"parents": [], "spouses": ["g3_revesai"], "children": ["g4_edo_kasinamunda", "g4_nkomo_chateta", "g4_karizhe_chateta", "g4_chateta_child4"]}
+  },
+  {
+    id: "g3_fungai",
+    data: {"name": "Fungai Albertina Kasinamunda", "nickname": "", "gender": "F", "deceased": false, "side": "maternal", "generation": 3, "branch": "Barbra's Line (Kasinamunda)", "location": "", "notes": ""},
+    rels: {"parents": ["g2_barbra", "g2_kasinamunda"], "spouses": ["g3_bote"], "children": ["g4_norma_bote", "g4_shaiko_bote", "g4_marshal_bote", "g4_fadzai_bote"]}
+  },
+  {
+    id: "g3_bote",
+    data: {"name": "Bote", "nickname": "", "gender": "M", "deceased": false, "side": "maternal", "generation": 3, "branch": "Barbra's Line (Kasinamunda)", "location": "", "notes": "Husband of Fungai Albertina Kasinamunda; first name not recorded."},
+    rels: {"parents": [], "spouses": ["g3_fungai"], "children": ["g4_norma_bote", "g4_shaiko_bote", "g4_marshal_bote", "g4_fadzai_bote"]}
+  },
+  {
+    id: "g3_tichaona",
+    data: {"name": "Tichaona Rowson Kasinamunda", "nickname": "", "gender": "M", "deceased": false, "side": "maternal", "generation": 3, "branch": "Barbra's Line (Kasinamunda)", "location": "", "notes": ""},
+    rels: {"parents": ["g2_barbra", "g2_kasinamunda"], "spouses": [], "children": []}
+  },
+  {
+    id: "g3_nyakuro_emerson",
+    data: {"name": "Nyakuro Emerson Kasinamunda", "nickname": "", "gender": "M", "deceased": false, "side": "maternal", "generation": 3, "branch": "Barbra's Line (Kasinamunda)", "location": "", "notes": ""},
+    rels: {"parents": ["g2_barbra", "g2_kasinamunda"], "spouses": [], "children": []}
+  },
+  {
+    id: "g3_rose_kasinamunda",
+    data: {"name": "Rose Kasinamunda", "nickname": "", "gender": "F", "deceased": false, "side": "maternal", "generation": 3, "branch": "Barbra's Line (Kasinamunda)", "location": "", "notes": ""},
+    rels: {"parents": ["g2_barbra", "g2_kasinamunda"], "spouses": ["g3_chingodza"], "children": ["g4_charles_chari", "g4_oscar_chingodza"]}
+  },
+  {
+    id: "g3_chingodza",
+    data: {"name": "Chingodza", "nickname": "", "gender": "M", "deceased": false, "side": "maternal", "generation": 3, "branch": "Barbra's Line (Kasinamunda)", "location": "", "notes": "Husband of Rose Kasinamunda; first name not recorded."},
+    rels: {"parents": [], "spouses": ["g3_rose_kasinamunda"], "children": ["g4_charles_chari", "g4_oscar_chingodza"]}
+  },
+  {
+    id: "g4_florence_zuze",
+    data: {"name": "Florence Zuze", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 4, "branch": "Barbra's Line (Kasinamunda)", "location": "", "notes": ""},
+    rels: {"parents": ["g3_tendai_anna", "g3_zuze"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_jimmy_zuze",
+    data: {"name": "Jimmy Zuze", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 4, "branch": "Barbra's Line (Kasinamunda)", "location": "", "notes": ""},
+    rels: {"parents": ["g3_tendai_anna", "g3_zuze"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_hazvinei_zuze",
+    data: {"name": "Hazvinei Zuze", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 4, "branch": "Barbra's Line (Kasinamunda)", "location": "", "notes": ""},
+    rels: {"parents": ["g3_tendai_anna", "g3_zuze"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_stewart_zuze",
+    data: {"name": "Stewart Zuze", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 4, "branch": "Barbra's Line (Kasinamunda)", "location": "", "notes": ""},
+    rels: {"parents": ["g3_tendai_anna", "g3_zuze"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_edo_kasinamunda",
+    data: {"name": "Edo Kasinamunda", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 4, "branch": "Barbra's Line (Kasinamunda)", "location": "", "notes": "Uses maternal Kasinamunda surname"},
+    rels: {"parents": ["g3_revesai", "g3_chateta"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_nkomo_chateta",
+    data: {"name": "Nkomo Chateta", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 4, "branch": "Barbra's Line (Kasinamunda)", "location": "", "notes": ""},
+    rels: {"parents": ["g3_revesai", "g3_chateta"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_karizhe_chateta",
+    data: {"name": "Karizhe Chateta", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 4, "branch": "Barbra's Line (Kasinamunda)", "location": "", "notes": ""},
+    rels: {"parents": ["g3_revesai", "g3_chateta"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_chateta_child4",
+    data: {"name": "Child (Name Unknown)", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 4, "branch": "Barbra's Line (Kasinamunda)", "location": "", "notes": "Fourth child of Revesai Clara Kasinamunda and Chateta."},
+    rels: {"parents": ["g3_revesai", "g3_chateta"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_norma_bote",
+    data: {"name": "Norma Bote", "nickname": "Mai Keith", "gender": "F", "deceased": false, "side": "maternal", "generation": 4, "branch": "Barbra's Line (Kasinamunda)", "location": "", "notes": ""},
+    rels: {"parents": ["g3_fungai", "g3_bote"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_shaiko_bote",
+    data: {"name": "Shaiko Bote", "nickname": "Mai Jaden", "gender": "F", "deceased": false, "side": "maternal", "generation": 4, "branch": "Barbra's Line (Kasinamunda)", "location": "", "notes": ""},
+    rels: {"parents": ["g3_fungai", "g3_bote"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_marshal_bote",
+    data: {"name": "Marshal Bote", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 4, "branch": "Barbra's Line (Kasinamunda)", "location": "", "notes": ""},
+    rels: {"parents": ["g3_fungai", "g3_bote"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_fadzai_bote",
+    data: {"name": "Fadzai Bote", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 4, "branch": "Barbra's Line (Kasinamunda)", "location": "", "notes": ""},
+    rels: {"parents": ["g3_fungai", "g3_bote"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_charles_chari",
+    data: {"name": "Charles Chari", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 4, "branch": "Barbra's Line (Kasinamunda)", "location": "", "notes": ""},
+    rels: {"parents": ["g3_rose_kasinamunda", "g3_chingodza"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_oscar_chingodza",
+    data: {"name": "Oscar", "nickname": "", "gender": null, "deceased": false, "side": "maternal", "generation": 4, "branch": "Barbra's Line (Kasinamunda)", "location": "", "notes": ""},
+    rels: {"parents": ["g3_rose_kasinamunda", "g3_chingodza"], "spouses": [], "children": []}
+  },
+  {
+    id: "g3_jesse_mudzingwa",
+    data: {"name": "Jesse", "nickname": "", "gender": "F", "deceased": true, "side": "maternal", "generation": 3, "branch": "Loveness's Line (Mudzingwa)", "location": "", "notes": ""},
+    rels: {"parents": ["g2_loveness", "g2_john_mudzingwa"], "spouses": [], "children": []}
+  },
+  {
+    id: "g3_lina",
+    data: {"name": "Lina", "nickname": "", "gender": "F", "deceased": true, "side": "maternal", "generation": 3, "branch": "Loveness's Line (Mudzingwa)", "location": "", "notes": ""},
+    rels: {"parents": ["g2_loveness", "g2_john_mudzingwa"], "spouses": [], "children": []}
+  },
+  {
+    id: "g3_stembi",
+    data: {"name": "Stembi", "nickname": "", "gender": "F", "deceased": false, "side": "maternal", "generation": 3, "branch": "Loveness's Line (Mudzingwa)", "location": "", "notes": ""},
+    rels: {"parents": ["g2_loveness", "g2_john_mudzingwa"], "spouses": [], "children": []}
+  },
+  {
+    id: "g3_dumisani",
+    data: {"name": "Dumisani", "nickname": "", "gender": "M", "deceased": true, "side": "maternal", "generation": 3, "branch": "Loveness's Line (Mudzingwa)", "location": "", "notes": ""},
+    rels: {"parents": ["g2_loveness", "g2_john_mudzingwa"], "spouses": [], "children": []}
+  },
+  {
+    id: "g3_prisca",
+    data: {"name": "Prisca", "nickname": "", "gender": "F", "deceased": false, "side": "maternal", "generation": 3, "branch": "Loveness's Line (Mudzingwa)", "location": "", "notes": ""},
+    rels: {"parents": ["g2_loveness", "g2_john_mudzingwa"], "spouses": [], "children": []}
+  },
+  {
+    id: "g3_sbongile",
+    data: {"name": "Sbongile", "nickname": "", "gender": "F", "deceased": false, "side": "maternal", "generation": 3, "branch": "Loveness's Line (Mudzingwa)", "location": "", "notes": ""},
+    rels: {"parents": ["g2_loveness", "g2_john_mudzingwa"], "spouses": [], "children": []}
+  },
+  {
+    id: "g3_zandile",
+    data: {"name": "Zandile", "nickname": "", "gender": "F", "deceased": false, "side": "maternal", "generation": 3, "branch": "Loveness's Line (Mudzingwa)", "location": "", "notes": ""},
+    rels: {"parents": ["g2_loveness", "g2_john_mudzingwa"], "spouses": [], "children": []}
   }
 ];
