@@ -320,7 +320,7 @@ export const familyData = [
   },
   {
     id: "g4_obsolom_sp",
-    data: {"name": "Spouse (Name Unknown)", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 4, "branch": "Godfrey & Mary Muchenga Family", "location": "", "notes": "Wife of Obsolom Muchenga. Listed as \"Married\" in the Dyoko (Aswel) family chart."},
+    data: {"name": "Precious Manuwere", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 4, "branch": "Godfrey & Mary Muchenga Family", "location": "", "notes": "Wife of Obsolom Muchenga. Married in the Muchenga family."},
     rels: {"parents": [], "spouses": ["g4_obsolom"], "children": []}
   },
   {
