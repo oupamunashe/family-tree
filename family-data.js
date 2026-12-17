@@ -4,7 +4,7 @@
 //           rels: { parents: [], spouses: [], children: [] } }
 //   gender:     "M" | "F" | null (unspecified)
 //   side:       "paternal" | "maternal" | "both"
-//   generation: 1 = great-grandparents of Oupa Munashe Muchenga (Vhorogonya Muchenga / Sekuru Muzungu Dyoko / Sekuru Chimvuri);
+//   generation: 1 = great-grandparents of Oupa Munashe Muchenga (Sekuru Vhorogonya Muchenga / Sekuru Muzungu Dyoko / Sekuru Chimvuri);
 //               0 = the one generation above them
 //
 // Every relationship must be listed on BOTH people (parent <-> child, spouse <-> spouse).
@@ -16,12 +16,12 @@ export const DEFAULT_PERSON_ID = 'g4_oupa';
 export const familyData = [
   {
     id: "g1_vhorogonya",
-    data: {"name": "Vhorogonya Muchenga", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 1, "branch": "Muchenga Roots", "location": "", "notes": "Patriarch of the Muchenga (paternal) lineage."},
+    data: {"name": "Sekuru Vhorogonya Muchenga", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 1, "branch": "Muchenga Roots", "location": "", "notes": "Patriarch of the Muchenga (paternal) lineage."},
     rels: {"parents": [], "spouses": ["g1_azhuwana"], "children": ["g2_clever", "g2_sabina", "g2_maneya", "g2_sakina", "g2_poda"]}
   },
   {
     id: "g1_azhuwana",
-    data: {"name": "aZhuwana", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 1, "branch": "Muchenga Roots", "location": "", "notes": "Matriarch of the Muchenga (paternal) lineage, wife of Vhorogonya Muchenga."},
+    data: {"name": "Gogo aZhuwana", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 1, "branch": "Muchenga Roots", "location": "", "notes": "Matriarch of the Muchenga (paternal) lineage, wife of Sekuru Vhorogonya Muchenga."},
     rels: {"parents": [], "spouses": ["g1_vhorogonya"], "children": ["g2_clever", "g2_sabina", "g2_maneya", "g2_sakina", "g2_poda"]}
   },
   {
@@ -336,8 +336,28 @@ export const familyData = [
   },
   {
     id: "g4_paida",
-    data: {"name": "Paida Chimbani Moyo", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 4, "branch": "Godfrey & Mary Muchenga Family", "location": "", "notes": "Wife of Oupa Munashe Muchenga."},
-    rels: {"parents": [], "spouses": ["g4_oupa"], "children": []}
+    data: {"name": "Paida Chimbani Moyo", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 4, "branch": "Godfrey & Mary Muchenga Family", "location": "", "notes": "Wife of Oupa Munashe Muchenga. Paida comes from the Chimbani family: Sekuru Chimbani is her grandfather (her father's father). Varaidzo Kagora, John Akim's wife, is linked to the same family through her mother, who was born a Chimbani. Varaidzo's mother is either Sekuru Chimbani's sister or his cousin; the family hasn't confirmed which."},
+    rels: {"parents": ["g3_weddington", "g3_vimbai"], "spouses": ["g4_oupa"], "children": []}
+  },
+  {
+    id: "g3_weddington",
+    data: {"name": "Weddington Chimbani Moyo", "nickname": "", "gender": "M", "deceased": false, "side": "both", "generation": 3, "branch": "Chimbani Moyo Family", "location": "", "notes": "Paida's father, and son of Sekuru Chimbani. Husband of Vimbai Chigwida."},
+    rels: {"parents": [], "spouses": ["g3_vimbai"], "children": ["g4_paida", "g4_makanaka", "g4_chiedza"]}
+  },
+  {
+    id: "g3_vimbai",
+    data: {"name": "Vimbai Chigwida", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 3, "branch": "Chimbani Moyo Family", "location": "", "notes": "Paida's mother. Wife of Weddington Chimbani Moyo."},
+    rels: {"parents": [], "spouses": ["g3_weddington"], "children": ["g4_paida", "g4_makanaka", "g4_chiedza"]}
+  },
+  {
+    id: "g4_makanaka",
+    data: {"name": "Makanaka Moyo", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 4, "branch": "Chimbani Moyo Family", "location": "", "notes": "Paida's sister."},
+    rels: {"parents": ["g3_weddington", "g3_vimbai"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_chiedza",
+    data: {"name": "Chiedza Moyo", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 4, "branch": "Chimbani Moyo Family", "location": "", "notes": "Paida's sister."},
+    rels: {"parents": ["g3_weddington", "g3_vimbai"], "spouses": [], "children": []}
   },
   {
     id: "g3_mirriam_kida",
@@ -491,7 +511,7 @@ export const familyData = [
   },
   {
     id: "g3_varaidzo",
-    data: {"name": "Varaidzo Kagora", "nickname": "", "gender": "F", "deceased": false, "side": "maternal", "generation": 3, "branch": "Mary & Mairos Akim's Line", "location": "", "notes": "Wife of John Akim. Her mother's maiden surname is Chimbani; she is sister to Sekuru Chimbani."},
+    data: {"name": "Varaidzo Kagora", "nickname": "", "gender": "F", "deceased": false, "side": "maternal", "generation": 3, "branch": "Mary & Mairos Akim's Line", "location": "", "notes": "Wife of John Akim. Her mother was born a Chimbani and is either the sister or a cousin of Sekuru Chimbani, Paida Chimbani Moyo's grandfather (her father's father); the family hasn't confirmed which."},
     rels: {"parents": [], "spouses": ["g3_john_akim"], "children": ["g4_tendai", "g4_tawanda", "g4_sally", "g4_kudzai", "g4_john_child"]}
   },
   {
@@ -616,42 +636,42 @@ export const familyData = [
   },
   {
     id: "g4_gibson",
-    data: {"name": "Gibson", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Clever's Line", "location": "", "notes": ""},
+    data: {"name": "Gibson Alphas", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Clever's Line", "location": "", "notes": ""},
     rels: {"parents": ["g3_lady", "g3_alphas"], "spouses": [], "children": []}
   },
   {
     id: "g4_lovemore",
-    data: {"name": "Lovemore", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Clever's Line", "location": "", "notes": ""},
+    data: {"name": "Lovemore Alphas", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Clever's Line", "location": "", "notes": ""},
     rels: {"parents": ["g3_lady", "g3_alphas"], "spouses": [], "children": []}
   },
   {
     id: "g4_spiwe",
-    data: {"name": "Spiwe", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Clever's Line", "location": "", "notes": ""},
+    data: {"name": "Spiwe Alphas", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Clever's Line", "location": "", "notes": ""},
     rels: {"parents": ["g3_lady", "g3_alphas"], "spouses": [], "children": []}
   },
   {
     id: "g4_dzawo",
-    data: {"name": "Dzawo", "nickname": "", "gender": null, "deceased": false, "side": "paternal", "generation": 4, "branch": "Clever's Line", "location": "", "notes": ""},
+    data: {"name": "Dzawo Alphas", "nickname": "", "gender": null, "deceased": false, "side": "paternal", "generation": 4, "branch": "Clever's Line", "location": "", "notes": ""},
     rels: {"parents": ["g3_lady", "g3_alphas"], "spouses": [], "children": []}
   },
   {
     id: "g4_diana_lady",
-    data: {"name": "Diana", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Clever's Line", "location": "", "notes": "Daughter of Lady Muchenga and Alphas."},
+    data: {"name": "Diana Alphas", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Clever's Line", "location": "", "notes": "Daughter of Lady Muchenga and Alphas."},
     rels: {"parents": ["g3_lady", "g3_alphas"], "spouses": [], "children": []}
   },
   {
     id: "g4_innos",
-    data: {"name": "Innos", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Clever's Line", "location": "", "notes": ""},
+    data: {"name": "Innos Alphas", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Clever's Line", "location": "", "notes": ""},
     rels: {"parents": ["g3_lady", "g3_alphas"], "spouses": [], "children": []}
   },
   {
     id: "g4_sam",
-    data: {"name": "Sam", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Clever's Line", "location": "", "notes": ""},
+    data: {"name": "Sam Alphas", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Clever's Line", "location": "", "notes": ""},
     rels: {"parents": ["g3_lady", "g3_alphas"], "spouses": [], "children": []}
   },
   {
     id: "g4_emery",
-    data: {"name": "Emery", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Clever's Line", "location": "Rusape", "notes": "Married in Rusape."},
+    data: {"name": "Emery Alphas", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Clever's Line", "location": "Rusape", "notes": "Married in Rusape."},
     rels: {"parents": ["g3_lady", "g3_alphas"], "spouses": [], "children": []}
   },
   {
@@ -921,7 +941,7 @@ export const familyData = [
   },
   {
     id: "g3_catherine",
-    data: {"name": "Catherine", "nickname": "Mai Maggie", "gender": "F", "deceased": false, "side": "paternal", "generation": 3, "branch": "Maneya's Line", "location": "", "notes": ""},
+    data: {"name": "Catherine Arubino", "nickname": "Mai Maggie", "gender": "F", "deceased": false, "side": "paternal", "generation": 3, "branch": "Maneya's Line", "location": "", "notes": ""},
     rels: {"parents": ["g2_maneya", "g2_jongwe_arubino"], "spouses": ["g3_njanje"], "children": ["g4_margaret", "g4_elizabeth_njanje", "g4_agnes_njanje", "g4_regina", "g4_annatoria", "g4_shaw", "g4_brighton", "g4_brenda", "g4_brilliant", "g4_petronella", "g4_linda"]}
   },
   {
@@ -941,7 +961,7 @@ export const familyData = [
   },
   {
     id: "g3_njanje",
-    data: {"name": "Njanje", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 3, "branch": "Maneya's Line", "location": "", "notes": "Husband of Catherine (Mai Maggie)."},
+    data: {"name": "Njanje", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 3, "branch": "Maneya's Line", "location": "", "notes": "Husband of Catherine Arubino (Mai Maggie)."},
     rels: {"parents": [], "spouses": ["g3_catherine"], "children": ["g4_margaret", "g4_elizabeth_njanje", "g4_agnes_njanje", "g4_regina", "g4_annatoria", "g4_shaw", "g4_brighton", "g4_brenda", "g4_brilliant", "g4_petronella", "g4_linda"]}
   },
   {
@@ -966,37 +986,37 @@ export const familyData = [
   },
   {
     id: "g4_annatoria",
-    data: {"name": "Annatoria", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Maneya's Line", "location": "", "notes": ""},
+    data: {"name": "Annatoria Njanje", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Maneya's Line", "location": "", "notes": ""},
     rels: {"parents": ["g3_catherine", "g3_njanje"], "spouses": [], "children": ["g5_talent"]}
   },
   {
     id: "g4_shaw",
-    data: {"name": "Shaw", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Maneya's Line", "location": "", "notes": ""},
+    data: {"name": "Shaw Njanje", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Maneya's Line", "location": "", "notes": ""},
     rels: {"parents": ["g3_catherine", "g3_njanje"], "spouses": [], "children": []}
   },
   {
     id: "g4_brighton",
-    data: {"name": "Brighton", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Maneya's Line", "location": "", "notes": ""},
+    data: {"name": "Brighton Njanje", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Maneya's Line", "location": "", "notes": ""},
     rels: {"parents": ["g3_catherine", "g3_njanje"], "spouses": [], "children": []}
   },
   {
     id: "g4_brenda",
-    data: {"name": "Brenda", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Maneya's Line", "location": "", "notes": ""},
+    data: {"name": "Brenda Njanje", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Maneya's Line", "location": "", "notes": ""},
     rels: {"parents": ["g3_catherine", "g3_njanje"], "spouses": [], "children": []}
   },
   {
     id: "g4_brilliant",
-    data: {"name": "Brilliant", "nickname": "", "gender": null, "deceased": false, "side": "paternal", "generation": 4, "branch": "Maneya's Line", "location": "", "notes": ""},
+    data: {"name": "Brilliant Njanje", "nickname": "", "gender": null, "deceased": false, "side": "paternal", "generation": 4, "branch": "Maneya's Line", "location": "", "notes": ""},
     rels: {"parents": ["g3_catherine", "g3_njanje"], "spouses": [], "children": []}
   },
   {
     id: "g4_petronella",
-    data: {"name": "Petronella", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Maneya's Line", "location": "", "notes": ""},
+    data: {"name": "Petronella Njanje", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Maneya's Line", "location": "", "notes": ""},
     rels: {"parents": ["g3_catherine", "g3_njanje"], "spouses": [], "children": []}
   },
   {
     id: "g4_linda",
-    data: {"name": "Linda", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Maneya's Line", "location": "", "notes": ""},
+    data: {"name": "Linda Njanje", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Maneya's Line", "location": "", "notes": ""},
     rels: {"parents": ["g3_catherine", "g3_njanje"], "spouses": [], "children": []}
   },
   {
@@ -1006,17 +1026,17 @@ export const familyData = [
   },
   {
     id: "g5_victor_muzaza",
-    data: {"name": "Victor", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 5, "branch": "Maneya's Line", "location": "", "notes": "Son of Margaret Njanje and Muzaza."},
+    data: {"name": "Victor Muzaza", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 5, "branch": "Maneya's Line", "location": "", "notes": "Son of Margaret Njanje and Muzaza."},
     rels: {"parents": ["g4_margaret", "g4_muzaza"], "spouses": [], "children": []}
   },
   {
     id: "g5_valery",
-    data: {"name": "Valery", "nickname": "", "gender": null, "deceased": false, "side": "paternal", "generation": 5, "branch": "Maneya's Line", "location": "", "notes": ""},
+    data: {"name": "Valery Muzaza", "nickname": "", "gender": null, "deceased": false, "side": "paternal", "generation": 5, "branch": "Maneya's Line", "location": "", "notes": ""},
     rels: {"parents": ["g4_margaret", "g4_muzaza"], "spouses": [], "children": []}
   },
   {
     id: "g5_valiant",
-    data: {"name": "Valiant", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 5, "branch": "Maneya's Line", "location": "", "notes": ""},
+    data: {"name": "Valiant Muzaza", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 5, "branch": "Maneya's Line", "location": "", "notes": ""},
     rels: {"parents": ["g4_margaret", "g4_muzaza"], "spouses": [], "children": []}
   },
   {
@@ -1026,22 +1046,22 @@ export const familyData = [
   },
   {
     id: "g5_prestige",
-    data: {"name": "Prestige", "nickname": "", "gender": null, "deceased": false, "side": "paternal", "generation": 5, "branch": "Maneya's Line", "location": "", "notes": ""},
+    data: {"name": "Prestige Dzangare", "nickname": "", "gender": null, "deceased": false, "side": "paternal", "generation": 5, "branch": "Maneya's Line", "location": "", "notes": ""},
     rels: {"parents": ["g4_elizabeth_njanje", "g4_dzangare"], "spouses": [], "children": []}
   },
   {
     id: "g5_fidelity",
-    data: {"name": "Fidelity", "nickname": "", "gender": null, "deceased": false, "side": "paternal", "generation": 5, "branch": "Maneya's Line", "location": "", "notes": ""},
+    data: {"name": "Fidelity Dzangare", "nickname": "", "gender": null, "deceased": false, "side": "paternal", "generation": 5, "branch": "Maneya's Line", "location": "", "notes": ""},
     rels: {"parents": ["g4_elizabeth_njanje", "g4_dzangare"], "spouses": [], "children": []}
   },
   {
     id: "g5_felix",
-    data: {"name": "Felix", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 5, "branch": "Maneya's Line", "location": "", "notes": ""},
+    data: {"name": "Felix Dzangare", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 5, "branch": "Maneya's Line", "location": "", "notes": ""},
     rels: {"parents": ["g4_elizabeth_njanje", "g4_dzangare"], "spouses": [], "children": []}
   },
   {
     id: "g5_tatenda",
-    data: {"name": "Tatenda", "nickname": "", "gender": null, "deceased": false, "side": "paternal", "generation": 5, "branch": "Maneya's Line", "location": "", "notes": ""},
+    data: {"name": "Tatenda Dzangare", "nickname": "", "gender": null, "deceased": false, "side": "paternal", "generation": 5, "branch": "Maneya's Line", "location": "", "notes": ""},
     rels: {"parents": ["g4_elizabeth_njanje", "g4_dzangare"], "spouses": [], "children": []}
   },
   {
@@ -1051,7 +1071,7 @@ export const familyData = [
   },
   {
     id: "g5_nothando",
-    data: {"name": "Nothando", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 5, "branch": "Maneya's Line", "location": "", "notes": ""},
+    data: {"name": "Nothando Mafa", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 5, "branch": "Maneya's Line", "location": "", "notes": ""},
     rels: {"parents": ["g4_agnes_njanje", "g4_mafa"], "spouses": [], "children": []}
   },
   {
@@ -1077,17 +1097,32 @@ export const familyData = [
   {
     id: "g3_raymond_arumando",
     data: {"name": "Raymond Arumando", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 3, "branch": "Sakina's Line", "location": "Bulawayo", "notes": ""},
-    rels: {"parents": ["g2_sakina", "g2_arumando"], "spouses": [], "children": ["g4_noncebo", "g4_raymond_jnr"]}
+    rels: {"parents": ["g2_sakina", "g2_arumando"], "spouses": ["g3_raymond_arumando_sp"], "children": ["g4_noncebo", "g4_raymond_jnr"]}
+  },
+  {
+    id: "g3_raymond_arumando_sp",
+    data: {"name": "Wife (Name Unknown)", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 3, "branch": "Sakina's Line", "location": "", "notes": "Wife of Raymond Arumando."},
+    rels: {"parents": [], "spouses": ["g3_raymond_arumando"], "children": ["g4_noncebo", "g4_raymond_jnr"]}
   },
   {
     id: "g3_kaitano",
     data: {"name": "Kaitano Arumando", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 3, "branch": "Sakina's Line", "location": "", "notes": ""},
-    rels: {"parents": ["g2_sakina", "g2_arumando"], "spouses": [], "children": ["g4_sakina_kaitano", "g4_clifton", "g4_wilberforce", "g4_faith", "g4_rejoice", "g4_tafadzwa"]}
+    rels: {"parents": ["g2_sakina", "g2_arumando"], "spouses": ["g3_kaitano_sp"], "children": ["g4_sakina_kaitano", "g4_clifton", "g4_wilberforce", "g4_faith", "g4_rejoice", "g4_tafadzwa"]}
+  },
+  {
+    id: "g3_kaitano_sp",
+    data: {"name": "Wife (Name Unknown)", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 3, "branch": "Sakina's Line", "location": "", "notes": "Wife of Kaitano Arumando."},
+    rels: {"parents": [], "spouses": ["g3_kaitano"], "children": ["g4_sakina_kaitano", "g4_clifton", "g4_wilberforce", "g4_faith", "g4_rejoice", "g4_tafadzwa"]}
   },
   {
     id: "g3_maria",
     data: {"name": "Maria", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 3, "branch": "Sakina's Line", "location": "", "notes": ""},
-    rels: {"parents": ["g2_sakina", "g2_arumando"], "spouses": [], "children": ["g4_sandra"]}
+    rels: {"parents": ["g2_sakina", "g2_arumando"], "spouses": ["g3_maria_sp"], "children": ["g4_sandra"]}
+  },
+  {
+    id: "g3_maria_sp",
+    data: {"name": "Husband (Name Unknown)", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 3, "branch": "Sakina's Line", "location": "", "notes": "Husband of Maria."},
+    rels: {"parents": [], "spouses": ["g3_maria"], "children": ["g4_sandra"]}
   },
   {
     id: "g3_chimbangu",
@@ -1096,97 +1131,97 @@ export const familyData = [
   },
   {
     id: "g4_elizabeth_frensa",
-    data: {"name": "Elizabeth", "nickname": "Mai Goddie", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Sakina's Line", "location": "", "notes": "Daughter of Frensa Muchenga and Chimbangu."},
+    data: {"name": "Elizabeth Chimbangu", "nickname": "Mai Goddie", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Sakina's Line", "location": "", "notes": "Daughter of Frensa Muchenga and Chimbangu."},
     rels: {"parents": ["g3_frensa", "g3_chimbangu"], "spouses": [], "children": []}
   },
   {
     id: "g4_patson",
-    data: {"name": "Patson", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Sakina's Line", "location": "", "notes": ""},
+    data: {"name": "Patson Chimbangu", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Sakina's Line", "location": "", "notes": ""},
     rels: {"parents": ["g3_frensa", "g3_chimbangu"], "spouses": [], "children": []}
   },
   {
     id: "g4_jostina",
-    data: {"name": "Jostina", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Sakina's Line", "location": "", "notes": ""},
+    data: {"name": "Jostina Chimbangu", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Sakina's Line", "location": "", "notes": ""},
     rels: {"parents": ["g3_frensa", "g3_chimbangu"], "spouses": [], "children": []}
   },
   {
     id: "g4_lloyd",
-    data: {"name": "Lloyd", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Sakina's Line", "location": "", "notes": ""},
+    data: {"name": "Lloyd Chimbangu", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Sakina's Line", "location": "", "notes": ""},
     rels: {"parents": ["g3_frensa", "g3_chimbangu"], "spouses": [], "children": []}
   },
   {
     id: "g4_pauros",
-    data: {"name": "Pauros", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Sakina's Line", "location": "", "notes": ""},
+    data: {"name": "Pauros Chimbangu", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Sakina's Line", "location": "", "notes": ""},
     rels: {"parents": ["g3_frensa", "g3_chimbangu"], "spouses": [], "children": []}
   },
   {
     id: "g4_domingo",
-    data: {"name": "Domingo", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Sakina's Line", "location": "", "notes": ""},
+    data: {"name": "Domingo Chimbangu", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Sakina's Line", "location": "", "notes": ""},
     rels: {"parents": ["g3_frensa", "g3_chimbangu"], "spouses": [], "children": []}
   },
   {
     id: "g4_noncebo",
     data: {"name": "Noncebo", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Sakina's Line", "location": "", "notes": ""},
-    rels: {"parents": ["g3_raymond_arumando"], "spouses": [], "children": []}
+    rels: {"parents": ["g3_raymond_arumando", "g3_raymond_arumando_sp"], "spouses": [], "children": []}
   },
   {
     id: "g4_raymond_jnr",
     data: {"name": "Raymond", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Sakina's Line", "location": "", "notes": "Son of Raymond Arumando."},
-    rels: {"parents": ["g3_raymond_arumando"], "spouses": [], "children": []}
+    rels: {"parents": ["g3_raymond_arumando", "g3_raymond_arumando_sp"], "spouses": [], "children": []}
   },
   {
     id: "g4_sakina_kaitano",
-    data: {"name": "Sakina", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Sakina's Line", "location": "", "notes": "Daughter of Kaitano Arumando."},
-    rels: {"parents": ["g3_kaitano"], "spouses": [], "children": []}
+    data: {"name": "Sakina Kaitano", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Sakina's Line", "location": "", "notes": "Daughter of Kaitano Arumando."},
+    rels: {"parents": ["g3_kaitano", "g3_kaitano_sp"], "spouses": [], "children": []}
   },
   {
     id: "g4_clifton",
-    data: {"name": "Clifton", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Sakina's Line", "location": "", "notes": ""},
-    rels: {"parents": ["g3_kaitano"], "spouses": [], "children": []}
+    data: {"name": "Clifton Kaitano", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Sakina's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g3_kaitano", "g3_kaitano_sp"], "spouses": [], "children": []}
   },
   {
     id: "g4_wilberforce",
-    data: {"name": "Wilberforce", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Sakina's Line", "location": "", "notes": ""},
-    rels: {"parents": ["g3_kaitano"], "spouses": [], "children": []}
+    data: {"name": "Wilberforce Kaitano", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Sakina's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g3_kaitano", "g3_kaitano_sp"], "spouses": [], "children": []}
   },
   {
     id: "g4_faith",
-    data: {"name": "Faith", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Sakina's Line", "location": "", "notes": ""},
-    rels: {"parents": ["g3_kaitano"], "spouses": [], "children": []}
+    data: {"name": "Faith Kaitano", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Sakina's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g3_kaitano", "g3_kaitano_sp"], "spouses": [], "children": []}
   },
   {
     id: "g4_rejoice",
-    data: {"name": "Rejoice", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Sakina's Line", "location": "", "notes": ""},
-    rels: {"parents": ["g3_kaitano"], "spouses": [], "children": []}
+    data: {"name": "Rejoice Kaitano", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Sakina's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g3_kaitano", "g3_kaitano_sp"], "spouses": [], "children": []}
   },
   {
     id: "g4_tafadzwa",
-    data: {"name": "Tafadzwa", "nickname": "", "gender": null, "deceased": false, "side": "paternal", "generation": 4, "branch": "Sakina's Line", "location": "", "notes": ""},
-    rels: {"parents": ["g3_kaitano"], "spouses": [], "children": []}
+    data: {"name": "Tafadzwa Kaitano", "nickname": "", "gender": null, "deceased": false, "side": "paternal", "generation": 4, "branch": "Sakina's Line", "location": "", "notes": ""},
+    rels: {"parents": ["g3_kaitano", "g3_kaitano_sp"], "spouses": [], "children": []}
   },
   {
     id: "g4_sandra",
     data: {"name": "Sandra", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Sakina's Line", "location": "", "notes": ""},
-    rels: {"parents": ["g3_maria"], "spouses": [], "children": []}
+    rels: {"parents": ["g3_maria", "g3_maria_sp"], "spouses": [], "children": []}
   },
   {
     id: "g3_rodias",
-    data: {"name": "Rodias Sukai", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 3, "branch": "Poda's Line", "location": "", "notes": ""},
+    data: {"name": "Rodias Sukai Muchenga", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 3, "branch": "Poda's Line", "location": "", "notes": ""},
     rels: {"parents": ["g2_poda"], "spouses": [], "children": ["g4_fannie", "g4_peter"]}
   },
   {
     id: "g3_winnie",
-    data: {"name": "Winnie", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 3, "branch": "Poda's Line", "location": "", "notes": ""},
+    data: {"name": "Winnie Muchenga", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 3, "branch": "Poda's Line", "location": "", "notes": ""},
     rels: {"parents": ["g2_poda"], "spouses": [], "children": ["g4_brighton_winnie"]}
   },
   {
     id: "g3_hwanetsa",
-    data: {"name": "Hwanetsa Esther", "nickname": "Mai Lucia", "gender": "F", "deceased": false, "side": "paternal", "generation": 3, "branch": "Poda's Line", "location": "", "notes": ""},
+    data: {"name": "Hwanetsa Esther Muchenga", "nickname": "Mai Lucia", "gender": "F", "deceased": false, "side": "paternal", "generation": 3, "branch": "Poda's Line", "location": "", "notes": ""},
     rels: {"parents": ["g2_poda"], "spouses": ["g3_kugarika"], "children": ["g4_lucia", "g4_collen", "g4_losan", "g4_fungai"]}
   },
   {
     id: "g3_yeukai",
-    data: {"name": "Yeukai", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 3, "branch": "Poda's Line", "location": "", "notes": ""},
+    data: {"name": "Yeukai Muchenga", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 3, "branch": "Poda's Line", "location": "", "notes": ""},
     rels: {"parents": ["g2_poda"], "spouses": [], "children": ["g4_zvisinei"]}
   },
   {
@@ -1206,27 +1241,27 @@ export const familyData = [
   },
   {
     id: "g3_kugarika",
-    data: {"name": "Kugarika", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 3, "branch": "Poda's Line", "location": "", "notes": "Husband of Hwanetsa Esther (Mai Lucia)."},
+    data: {"name": "Kugarika", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 3, "branch": "Poda's Line", "location": "", "notes": "Husband of Hwanetsa Esther Muchenga (Mai Lucia)."},
     rels: {"parents": [], "spouses": ["g3_hwanetsa"], "children": ["g4_lucia", "g4_collen", "g4_losan", "g4_fungai"]}
   },
   {
     id: "g4_lucia",
-    data: {"name": "Lucia", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Poda's Line", "location": "", "notes": ""},
+    data: {"name": "Lucia Kugarika", "nickname": "", "gender": "F", "deceased": false, "side": "paternal", "generation": 4, "branch": "Poda's Line", "location": "", "notes": ""},
     rels: {"parents": ["g3_hwanetsa", "g3_kugarika"], "spouses": [], "children": []}
   },
   {
     id: "g4_collen",
-    data: {"name": "Collen", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Poda's Line", "location": "", "notes": ""},
+    data: {"name": "Collen Kugarika", "nickname": "", "gender": "M", "deceased": false, "side": "paternal", "generation": 4, "branch": "Poda's Line", "location": "", "notes": ""},
     rels: {"parents": ["g3_hwanetsa", "g3_kugarika"], "spouses": [], "children": []}
   },
   {
     id: "g4_losan",
-    data: {"name": "Losan", "nickname": "", "gender": null, "deceased": false, "side": "paternal", "generation": 4, "branch": "Poda's Line", "location": "", "notes": ""},
+    data: {"name": "Losan Kugarika", "nickname": "", "gender": null, "deceased": false, "side": "paternal", "generation": 4, "branch": "Poda's Line", "location": "", "notes": ""},
     rels: {"parents": ["g3_hwanetsa", "g3_kugarika"], "spouses": [], "children": []}
   },
   {
     id: "g4_fungai",
-    data: {"name": "Fungai", "nickname": "", "gender": null, "deceased": false, "side": "paternal", "generation": 4, "branch": "Poda's Line", "location": "", "notes": ""},
+    data: {"name": "Fungai Kugarika", "nickname": "", "gender": null, "deceased": false, "side": "paternal", "generation": 4, "branch": "Poda's Line", "location": "", "notes": ""},
     rels: {"parents": ["g3_hwanetsa", "g3_kugarika"], "spouses": [], "children": []}
   },
   {

@@ -21,24 +21,22 @@ const FOUNDERS = [
   { line: 'Muchenga', key: 'muchenga', ids: ['g1_vhorogonya', 'g1_azhuwana'] },
   { line: 'Dyoko', key: 'dyoko', ids: ['g1_muzungu', 'g1_stanya'] },
   { line: 'Chimvuri', key: 'chimvuri', ids: ['g0_chimvuri_father', 'g1_chimvuri', 'g1_kutsenga'], minor: true },
+  // Paida's family. Minor, so Oupa and Paida's children stay tagged with the Muchenga line.
+  { line: 'Chimbani Moyo', key: 'chimbani', ids: ['g3_weddington', 'g3_vimbai'], minor: true },
 ];
 // Parents whose children's birth order isn't known. Their children get no "older/younger" labels,
 // no elder/younger Shona titles and no "second child" wording. The order of the list is kept as written.
 const BIRTH_ORDER_UNKNOWN = new Set(['g0_chimvuri_father']);
-// Shown in the "Roots" menu beside the search bar.
-const ROOT_LINES = [
-  { label: 'Muchenga Roots (Vhorogonya)', id: 'g1_vhorogonya', tone: 'muchenga' },
-  { label: 'Dyoko Roots (Sekuru Muzungu)', id: 'g1_muzungu', tone: 'dyoko' },
-  { label: 'Chimvuri Roots (Chimupepe)', id: 'g1_chimvuri', tone: 'chimvuri' },
-  { label: "Clever's Line", id: 'g2_clever', tone: 'muchenga' },
-  { label: "Sabina's Line", id: 'g2_sabina', tone: 'muchenga' },
-  { label: "Maneya's Line", id: 'g2_maneya', tone: 'muchenga' },
-  { label: "Sakina's Line", id: 'g2_sakina', tone: 'muchenga' },
-  { label: "Poda's Line", id: 'g2_poda', tone: 'muchenga' },
-  { label: "Aswel Malunga's Line", id: 'g2_aswel', tone: 'dyoko' },
-  { label: 'Mary & Mairos Akim', id: 'g2_mary', tone: 'dyoko' },
-  { label: "Kawocha's Line", id: 'g2_kawocha', tone: 'dyoko' },
-];
+// The "Roots" menu lists every family name in the tree, A–Z, worked out from people's names (see surnameRoots).
+// A name's last word is its surname. Words listed here also count when they sit inside a name:
+// "Weddington Chimbani Moyo" belongs to both the Chimbani and the Moyo families.
+const INNER_SURNAMES = new Set(['Chimbani']);
+// "Gogo aZhuwana", "Mai Stella", "Sekuru Tom": a title plus a first name, so no surname. ("Sekuru Chimvuri"
+// still counts, because Chimvuri is a surname elsewhere in the tree.)
+const NAME_TITLES = /^(Sekuru|Gogo|Mbuya|Mai|Amai|Baba|Tete)$/i;
+// A man who married in and is recorded by one name ("Njanje", "Mateaus") is known by his surname, so that
+// name becomes a family too. List here any such one-word name that is really a first name.
+const NOT_SURNAMES = new Set(['James']);
 const SIDE_LABEL = { paternal: 'Paternal', maternal: 'Maternal', both: 'Both sides' };
 
 /* ═════════════════════════ Small helpers ═════════════════════════ */
@@ -206,6 +204,7 @@ function unionNote(childId) {
 /* ═════════════════════════ Derived: neutral lines + search index ═════════════════════════ */
 let lineOf = new Map(); // id -> { keys:Set, married:Set }
 let searchIndex = [];
+let surnameRoots = []; // [{ name, id }] for the Roots menu, A–Z
 
 function rebuildDerived() {
   lineOf = new Map([...byId.keys()].map((id) => [id, { keys: new Set(), married: new Set() }]));
@@ -222,6 +221,7 @@ function rebuildDerived() {
       else if (l.married.has(f.key) && l.married.size > 1) l.married.delete(f.key);
     }
   }
+  surnameRoots = buildSurnameRoots();
   searchIndex = [...byId.values()].map((p) => ({
     p,
     fields: { name: norm(p.data.name), nickname: norm(p.data.nickname), location: norm(p.data.location), branch: norm(p.data.branch), notes: norm(p.data.notes) },
@@ -808,6 +808,41 @@ function selectPerson(id, { history = 'push', openDrawer = true, initial = false
 }
 
 /* ═════════════════════════ Roots menu ═════════════════════════ */
+// Every family name in the tree, A–Z, each pointing at its eldest member: the earliest generation among
+// those whose parents don't carry the name, then the one with the most descendants.
+function buildSurnameRoots() {
+  const words = (p) => p.data.name.replace(/\s*\([^)]*\)/g, ' ').replace(/\b(Jnr|Snr)\.?(?=\s|$)/gi, ' ').trim().split(/\s+/).filter(Boolean);
+  const named = [...byId.values()].filter((p) => !isPlaceholder(p));
+  const known = new Set(INNER_SURNAMES);
+  for (const p of named) {
+    const w = words(p);
+    if (w.length > 1 && !NAME_TITLES.test(w[0])) known.add(w[w.length - 1]);
+    else if (w.length === 1 && p.data.gender === 'M' && !p.rels.parents.length && p.rels.spouses.length && !NOT_SURNAMES.has(w[0])) known.add(w[0]);
+  }
+  const groups = new Map();
+  for (const p of named) {
+    const w = words(p);
+    // Men known only by their surname ("Njanje", "Alphas") join their family too.
+    const names = new Set([w[w.length - 1], ...w.slice(1, -1).filter((x) => INNER_SURNAMES.has(x))]);
+    for (const n of names) if (known.has(n)) (groups.get(n) || groups.set(n, []).get(n)).push(p);
+  }
+  const roots = [];
+  for (const [name, members] of groups) {
+    const ids = new Set(members.map((p) => p.id));
+    let tops = members.filter((p) => !p.rels.parents.some((id) => ids.has(id)));
+    // Brothers and sisters who took a father's first name as their surname (Kaitano Arumando's children,
+    // "Clifton Kaitano"): start the family at that father.
+    const fathers = new Set(tops.map((p) => p.rels.parents.find((id) => P(id)?.data.gender === 'M')));
+    const father = fathers.size === 1 && P([...fathers][0]);
+    if (father && words(father)[0] === name) tops = [father];
+    const size = new Map(tops.map((p) => [p.id, descendants(p.id).size]));
+    tops.sort((a, b) => (a.data.generation ?? 99) - (b.data.generation ?? 99) || size.get(b.id) - size.get(a.id)
+      || (a.data.gender === 'M' ? 0 : 1) - (b.data.gender === 'M' ? 0 : 1));
+    roots.push({ name, id: tops[0].id });
+  }
+  return roots.sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+}
+
 function renderPresets() {
   const mine = [];
   if (viewerId) {
@@ -817,10 +852,12 @@ function renderPresets() {
     if (pat) mine.push({ label: `Paternal Roots · ${P(pat).data.name}`, id: pat, tone: 'paternal' });
     if (mat) mine.push({ label: `Maternal Roots · ${P(mat).data.name}`, id: mat, tone: 'maternal' });
   }
-  const lines = ROOT_LINES.filter((p) => byId.has(p.id) && !mine.some((m) => m.id === p.id));
   const item = (p) => `<button type="button" role="menuitem" data-id="${p.id}" data-tone="${p.tone}" class="${p.id === currentId ? 'active' : ''}">${esc(p.label)}</button>`;
+  // One dropdown keeps the menu short however many families join; on phones it opens the native picker.
+  const family = (r) => `<option value="${r.id}">${esc(r.name)}</option>`;
   $('#roots-menu').innerHTML = (mine.length ? `<p class="menu-note">${esc(firstName(P(viewerId)))}'s roots</p>${mine.map(item).join('')}` : '')
-    + `<p class="menu-note">Founding roots &amp; family lines</p>${lines.map(item).join('')}`;
+    + `<label class="menu-note" for="surname-select">Family names A–Z</label>
+      <select id="surname-select" class="surname-select"><option value="" selected>Choose a family name (${surnameRoots.length})</option>${surnameRoots.map(family).join('')}</select>`;
 }
 
 function initLegend() {
@@ -834,12 +871,22 @@ function initLegend() {
 function renderLegendSides() {
   $('#legend-sides').innerHTML = viewerId
     ? '<span class="sw-edge e-pat"></span>Paternal <span class="sw-edge e-mat"></span>Maternal <span class="sw-edge e-self"></span>You'
-    : '<span class="sw-edge e-much"></span>Muchenga Line <span class="sw-edge e-dyo"></span>Dyoko Line <span class="sw-edge e-chim"></span>Chimvuri Line';
+    : '<span class="sw-edge e-much"></span>Muchenga Line <span class="sw-edge e-dyo"></span>Dyoko Line <span class="sw-edge e-chim"></span>Chimvuri Line <span class="sw-edge e-chimb"></span>Chimbani Moyo Line';
 }
 
 function initRoots() {
-  setupMenu($('#roots-btn'), $('#roots-menu'), (b) => {
+  const btn = $('#roots-btn');
+  const menu = $('#roots-menu');
+  setupMenu(btn, menu, (b) => {
     if (b.dataset.id) selectPerson(b.dataset.id, { openDrawer: false });
+  });
+  menu.addEventListener('change', (e) => {
+    if (e.target.id !== 'surname-select' || !e.target.value) return;
+    const id = e.target.value;
+    e.target.value = ''; // back to "Choose a family name", so the same family can be picked again
+    menu.hidden = true;
+    btn.setAttribute('aria-expanded', 'false');
+    selectPerson(id, { openDrawer: false });
   });
 }
 
@@ -1368,7 +1415,7 @@ function exportGedcom() {
     for (const par of f.parents) fams.set(par, [...(fams.get(par) || []), famIds.get(key)]);
   }
 
-  const lines = ['0 HEAD', '1 SOUR MUCHENGA_DYOKO_TREE', '2 NAME Muchenga & Dyoko Family Tree', '1 GEDC', '2 VERS 5.5.1', '2 FORM LINEAGE-LINKED', '1 CHAR UTF-8', `1 DATE ${gedDate(new Date())}`];
+  const lines = ['0 HEAD', '1 SOUR MHURI_YEDU_TREE', '2 NAME Mhuri Yedu - Our Family Tree', '1 GEDC', '2 VERS 5.5.1', '2 FORM LINEAGE-LINKED', '1 CHAR UTF-8', `1 DATE ${gedDate(new Date())}`];
   const clean = (s) => String(s).replace(/[\r\n]+/g, ' ').replace(/@/g, '@@');
   const pushText = (level, tag, text) => {
     const chunks = clean(text).match(/.{1,200}/g) || [''];
@@ -1605,7 +1652,7 @@ const DATA_FILE_HEADER = `// Unified Muchenga (paternal) + Dyoko/Aswel and Chimv
 //           rels: { parents: [], spouses: [], children: [] } }
 //   gender:     "M" | "F" | null (unspecified)
 //   side:       "paternal" | "maternal" | "both"
-//   generation: 1 = great-grandparents of Oupa Munashe Muchenga (Vhorogonya Muchenga / Sekuru Muzungu Dyoko / Sekuru Chimvuri);
+//   generation: 1 = great-grandparents of Oupa Munashe Muchenga (Sekuru Vhorogonya Muchenga / Sekuru Muzungu Dyoko / Sekuru Chimvuri);
 //               0 = the one generation above them
 //
 // Every relationship must be listed on BOTH people (parent <-> child, spouse <-> spouse).
