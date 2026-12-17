@@ -1821,12 +1821,12 @@ export const familyData = [
   },
   {
     id: "g2_teekeshe",
-    data: {"name": "Teekeshe", "nickname": "", "gender": "M", "deceased": false, "side": "both", "generation": 2, "branch": "Matara / Ngwadzai Family", "location": "", "notes": "Father of Janet Duma."},
+    data: {"name": "Sekuru Teekeshe", "nickname": "", "gender": "M", "deceased": false, "side": "both", "generation": 2, "branch": "Matara / Ngwadzai Family", "location": "", "notes": "Father of Janet Duma."},
     rels: {"parents": [], "spouses": ["g2_amaphosa"], "children": ["g3_janet_duma"]}
   },
   {
     id: "g2_amaphosa",
-    data: {"name": "Amaphosa", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 2, "branch": "Matara / Ngwadzai Family", "location": "", "notes": "Mother of Janet Duma. Wife of Teekeshe."},
+    data: {"name": "Gogo Amaphosa", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 2, "branch": "Matara / Ngwadzai Family", "location": "", "notes": "Mother of Janet Duma. Wife of Sekuru Teekeshe."},
     rels: {"parents": [], "spouses": ["g2_teekeshe"], "children": ["g3_janet_duma"]}
   },
   {
@@ -1836,7 +1836,7 @@ export const familyData = [
   },
   {
     id: "g3_janet_duma",
-    data: {"name": "Janet Duma", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 3, "branch": "Matara / Ngwadzai Family", "location": "", "notes": "Wife of Charles Tonderai Matara. Daughter of Teekeshe and Amaphosa."},
+    data: {"name": "Janet Duma", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 3, "branch": "Matara / Ngwadzai Family", "location": "", "notes": "Wife of Charles Tonderai Matara. Daughter of Sekuru Teekeshe and Gogo Amaphosa."},
     rels: {"parents": ["g2_teekeshe", "g2_amaphosa"], "spouses": ["g3_charles_matara"], "children": ["g4_shepherd_matara", "g4_stanley", "g4_chipo_matara", "g4_tendai_matara", "g4_viola_matara", "g4_allen_matara"]}
   },
   {

@@ -654,6 +654,28 @@ function initChart() {
   chart.setAfterUpdate((props) => decorateLinks(props.transition_time ?? TRANSITION_MS));
 }
 
+// family-chart only draws a person's own children, so tapping Diana Muchenga would leave out Tapiwa, her
+// husband Stanley's son from before their marriage. For the person in focus and everyone drawn below them,
+// add each partner's children from other relationships to the couple's children, in the chart's copy of
+// the data only. They draw with the dashed half-sibling line, and their own families follow below them.
+// Anyone already drawn as a real descendant (Tinashe, when his mother Regina is also on screen) is skipped,
+// so nobody appears twice.
+function showPartnersChildren(mainId) {
+  const copies = new Map(chart.store.getData().map((d) => [d.id, d]));
+  for (const [cid, d] of copies) if (byId.has(cid)) d.rels.children = [...P(cid).rels.children];
+  const own = descendants(mainId);
+  const shown = new Set([mainId]);
+  const queue = [mainId];
+  while (queue.length) {
+    const id = queue.shift();
+    const p = P(id);
+    const extra = p.rels.spouses.flatMap((sid) => P(sid)?.rels.children || [])
+      .filter((cid) => !p.rels.children.includes(cid) && !own.has(cid) && !shown.has(cid));
+    if (extra.length && copies.has(id)) copies.get(id).rels.children = [...p.rels.children, ...new Set(extra)];
+    for (const cid of copies.get(id)?.rels.children || []) if (!shown.has(cid) && byId.has(cid)) { shown.add(cid); queue.push(cid); }
+  }
+}
+
 // The selected person's whole row of brothers and sisters, eldest first: the father's children in order,
 // with any of the mother's other children slotted in where her own list places them.
 function birthRow(id) {
@@ -792,6 +814,7 @@ function selectPerson(id, { history = 'push', openDrawer = true, initial = false
   const changed = id !== currentId;
   currentId = id;
   if (changed || initial) {
+    showPartnersChildren(id);
     chart.updateMainId(id);
     // initial:false skips the library's slow generation-by-generation fade-in on first load.
     refreshTree({ duration: initial ? 350 : TRANSITION_MS });
