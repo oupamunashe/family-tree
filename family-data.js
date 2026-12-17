@@ -2037,12 +2037,12 @@ export const familyData = [
   {
     id: "g4_allen_matara",
     data: {"name": "Allen Matara", "nickname": "", "gender": "M", "deceased": false, "side": "both", "generation": 4, "branch": "Matara / Ngwadzai Family", "location": "", "notes": ""},
-    rels: {"parents": ["g3_charles_matara", "g3_janet_duma"], "spouses": ["g4_mazwi_gochera"], "children": ["g5_nyasha_matara", "g5_shona_matara", "g5_mudiwa_matara", "g5_flynn_matara"]}
+    rels: {"parents": ["g3_charles_matara", "g3_janet_duma"], "spouses": ["g4_mazwi_gochera"], "children": ["g5_nyasha_matara", "g5_shona_matara", "g5_mudiwa_matara"]}
   },
   {
     id: "g4_mazwi_gochera",
     data: {"name": "Mazwi Gochera", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 4, "branch": "Matara / Ngwadzai Family", "location": "", "notes": "Wife of Allen Matara."},
-    rels: {"parents": [], "spouses": ["g4_allen_matara"], "children": ["g5_nyasha_matara", "g5_shona_matara", "g5_mudiwa_matara", "g5_flynn_matara"]}
+    rels: {"parents": [], "spouses": ["g4_allen_matara"], "children": ["g5_nyasha_matara", "g5_shona_matara", "g5_mudiwa_matara"]}
   },
   {
     id: "g5_nyasha_matara",
@@ -2056,12 +2056,7 @@ export const familyData = [
   },
   {
     id: "g5_mudiwa_matara",
-    data: {"name": "Mudiwa Matara", "nickname": "", "gender": "M", "deceased": false, "side": "both", "generation": 5, "branch": "Matara / Ngwadzai Family", "location": "", "notes": ""},
-    rels: {"parents": ["g4_allen_matara", "g4_mazwi_gochera"], "spouses": [], "children": []}
-  },
-  {
-    id: "g5_flynn_matara",
-    data: {"name": "Flynn Matara", "nickname": "", "gender": null, "deceased": false, "side": "both", "generation": 5, "branch": "Matara / Ngwadzai Family", "location": "", "notes": ""},
+    data: {"name": "Mudiwa Flynn Matara", "nickname": "", "gender": "M", "deceased": false, "side": "both", "generation": 5, "branch": "Matara / Ngwadzai Family", "location": "", "notes": ""},
     rels: {"parents": ["g4_allen_matara", "g4_mazwi_gochera"], "spouses": [], "children": []}
   }
 ];

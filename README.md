@@ -7,7 +7,7 @@ A mobile-first family tree for the family WhatsApp group. Plain HTML, CSS and Ja
 | `index.html` | The page: PIN screen, header (Viewing as, search, Roots), tree, legend, person drawer |
 | `styles.css` | Dark mobile styling |
 | `app.js` | Tree, search, deep links, drawer, "Viewing as", admin editing, export. Both PINs are set at the top |
-| `family-data.js` | **Everyone in the family** (410 people, generations 0–6). Edit it directly or through Admin mode |
+| `family-data.js` | **Everyone in the family** (409 people, generations 0–6). Edit it directly or through Admin mode |
 | `validate.mjs` | Checks `family-data.js` for mistakes |
 
 ## Updating the family

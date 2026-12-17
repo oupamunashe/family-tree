@@ -10,7 +10,7 @@ The master reference for this app: what each file does, the rules the data must 
 
 | | |
 |---|---|
-| **What it is** | **Mhuri Yedu · Our Family Tree** (renamed from "Muchenga & Dyoko Family Tree" on 17 Dec 2026 so relatives with other surnames, such as the Ngwadzai children, feel it is theirs too; don't name it after one surname). A private, mobile-first family tree for the family WhatsApp group: 410 people over 7 generations (0–6). The paternal side is the **Muchenga** line. The maternal side is the **Dyoko (Aswel)** line and, through Jane Chimvuri, the **Chimvuri** line. |
+| **What it is** | **Mhuri Yedu · Our Family Tree** (renamed from "Muchenga & Dyoko Family Tree" on 17 Dec 2026 so relatives with other surnames, such as the Ngwadzai children, feel it is theirs too; don't name it after one surname). A private, mobile-first family tree for the family WhatsApp group: 409 people over 7 generations (0–6). The paternal side is the **Muchenga** line. The maternal side is the **Dyoko (Aswel)** line and, through Jane Chimvuri, the **Chimvuri** line. |
 | **Local folder** | `/Users/NationBuilder/Documents/OUPA FOLDER/PERSONAL/family-tree` |
 | **GitHub** | `https://github.com/oupamunashe/family-tree` (remote `origin`, branch `main`). Keep the repository **private**: it holds family names and notes. |
 | **Hosting** | Vercel, imported from that GitHub repository. Framework preset **Other**, no build command, no output directory. |
@@ -61,7 +61,7 @@ edit files locally ─► node validate.mjs ─► git commit ─► git push or
 | `index.html` (211 lines) | The page skeleton. It loads the family-chart CSS, D3, family-chart, then `styles.css` and `app.js`. It holds: the PIN screen (`#pin-gate`); the header (`#viewer-btn` "Viewing as", `#search-input`, `#roots-btn` with `#roots-menu`); the tree container `#FamilyChart`; the **Legend** (`#legend-btn` / `#legend-body`); the floating controls (zoom, fit, compact, export, admin lock `#admin-btn` with `#admin-menu`); the person drawer (`#drawer` with `#p-summary`, `#p-badges`, `#admin-actions`, `#p-rels`, `#copy-link`); and three `<dialog>`s (`#viewer-dialog`, `#admin-dialog`, `#edit-dialog` with the gender radios `name="gender"`). | You need a new button, field or dialog. Keep the element IDs: `app.js` looks them up by ID. |
 | `styles.css` (474 lines) | Dark theme. Colour tokens live in `:root` at the top: `--male`, `--female`, `--unknown`, `--paternal`, `--maternal`, `--line-muchenga`, `--line-dyoko`, `--line-chimvuri` (lime), `--union`, `--child-line`, `--separate`. It covers card styles (`.fc-card.g-M / .g-F / .g-U`, side stripes `.s-*` / `.l-*`), line styles (`.link-union`, `.link-child`, `.link-separate`, `.union-marker`), drawer, dialogs, gender selector, legend, and the desktop layout at 900px wide and above. | Changing colours or layout. Change a colour once in `:root` and it updates everywhere. |
 | `app.js` (1,705 lines) | All behaviour: PIN gate, data loading and repair, tree drawing, birth-order layout, line colouring, search, Roots menu, "Viewing as", Shona kinship engine, generated summaries, drawer, deep links, JSON/GEDCOM export, Admin edit mode and `family-data.js` export. Section 5 maps it. | Changing how the app behaves. |
-| `family-data.js` (2,067 lines) | **The family itself**: `export const DEFAULT_PERSON_ID = 'g4_oupa'` and `export const familyData = [ … 410 people … ]`. It's the only file that changes in normal use. | Adding or correcting people, by hand or with Admin mode → Export. |
+| `family-data.js` (2,062 lines) | **The family itself**: `export const DEFAULT_PERSON_ID = 'g4_oupa'` and `export const familyData = [ … 409 people … ]`. It's the only file that changes in normal use. | Adding or correcting people, by hand or with Admin mode → Export. |
 | `README.md` | Short user guide: using the tree, editing data, validating, deploying, PINs. | Features change. |
 | `validate.mjs` | Data checker: `node validate.mjs` (or `node validate.mjs path/to/file.js` to check an exported file before replacing). Exits with an error on mistakes. It checks: valid fields; duplicate IDs; one-sided links; unknown IDs; more than 2 parents; that Mary is married to Godfrey and is Aswel's daughter; that Godfrey is Clever's son; that Cephas is *not* Aswel's son; that each bridge person appears exactly once (Mary, Godfrey, their four children, Jane, Sekuru Chimvuri, Gogo Kutsenga, Aswel, Cephas); that Jane is Sekuru Chimvuri & Gogo Kutsenga's 3rd child; that Loveness has no children with Philemon; that no Chimbani is recorded as a Chimvuri descendant; and that everyone is reachable from Oupa. | You add a new rule worth enforcing. |
 | `.gitignore` | Keeps source documents, zips and `.DS_Store` out of git, and so off the public site. | Rarely. |
@@ -97,9 +97,9 @@ Everyone in these charts was entered once into `family-data.js`. If a document a
 | `id` | unique string | Appears in shared links (`?person=g4_oupa`), so **never rename an ID once links are out.** |
 | `name` | text | `"… (Name Unknown)"` at the end marks a placeholder (dashed card, italic). |
 | `nickname` | text or `""` | Searchable; shown in quotes. |
-| `gender` | `"M"`, `"F"` or **`null`** | `null` = unspecified (grey card). The old `"U"` value is no longer valid. 80 people are `null` today, most of them Chimvuri grandchildren whose sex the source document doesn't give. |
+| `gender` | `"M"`, `"F"` or **`null`** | `null` = unspecified (grey card). The old `"U"` value is no longer valid. 79 people are `null` today, most of them Chimvuri grandchildren whose sex the source document doesn't give. |
 | `deceased` | `true` / `false` | `true` adds ✝️ and desaturates the card. 24 people are marked deceased, including Jane Chimvuri. |
-| `side` | `"paternal"`, `"maternal"`, `"both"` | Oupa's point of view. It's used in exports and for new children; the screen works out sides from whoever is "viewing as". Counts: 146 paternal, 195 maternal (all Chimvuri people are maternal), 69 both (includes Paida's and Stanley's families). |
+| `side` | `"paternal"`, `"maternal"`, `"both"` | Oupa's point of view. It's used in exports and for new children; the screen works out sides from whoever is "viewing as". Counts: 146 paternal, 195 maternal (all Chimvuri people are maternal), 68 both (includes Paida's and Stanley's families). |
 | `generation` | whole number | 1 = Oupa's great-grandparents (Sekuru Vhorogonya Muchenga & Gogo aZhuwana; Sekuru Muzungu Dyoko & Gogo Stanya; Sekuru Chimvuri & Gogo Kutsenga, with Machipisa, Chinyenye, Zhirimita and Chavhungama). 0 = one generation above them (only the Chimvuri siblings' unnamed father). 4 = Oupa's generation. Range 0–6. |
 | `branch` | text | Grouping label shown on cards and in search, e.g. `"Clever's Line"`, `"Aswel Malunga's Line"`, `"Godfrey & Mary Muchenga Family"`. |
 | `location`, `notes` | text | Free text, searchable. **Notes are your own words**: the app never writes into them. |
@@ -119,7 +119,7 @@ The file ends with `export const familyData = [ … ];`. `DEFAULT_PERSON_ID` (`'
 | generation 0 | `g0_chimvuri_father` (the only one) |
 | added in Admin mode | `g<gen>_<firstname>` (generated), with `_2`, `_3`… if already taken |
 
-IDs per generation: g0 1 · g1 11 · g2 52 · g3 110 · g4 159 · g5 67 · g6 10.
+IDs per generation: g0 1 · g1 11 · g2 52 · g3 110 · g4 159 · g5 66 · g6 10.
 
 ### 3.3 Rules you must never break
 
@@ -225,10 +225,11 @@ g2_teekeshe Sekuru Teekeshe ═ g2_amaphosa Gogo Amaphosa
             g5_tendai_matara_jnr Tendai Matara (Jnr) (═ _sp → g6_tendai_matara_jnr_child), g5_hazvinei_matara, g5_simbarashe_matara,
             g5_olinda_matara, g5_tendai_matara_child5, g5_tendai_matara_child6
        5. g4_viola_matara Viola Matara ═ g4_viola_matara_sp → g5_viola_matara_child1, g5_viola_matara_child2
-       6. g4_allen_matara Allen Matara ═ g4_mazwi_gochera Mazwi Gochera → g5_nyasha_matara, g5_shona_matara, g5_mudiwa_matara, g5_flynn_matara
+       6. g4_allen_matara Allen Matara ═ g4_mazwi_gochera Mazwi Gochera → g5_nyasha_matara, g5_shona_matara, g5_mudiwa_matara Mudiwa Flynn Matara
 ```
 
 Notes on choices made during the merge (correct them if the family knows better):
+- **Mudiwa Flynn Matara** is one person. The source listed "Mudiwa" and "Flynn" as two children; the family corrected this on 17 Dec 2026 and `g5_flynn_matara` was removed. Allen and Mazwi have three children.
 - **The twins** (Chipo Edison and Tendai) are linked only by their notes ("Twin with …") and by sitting 3rd and 4th in Charles and Janet's `children`. The app has no twin field.
 - **Tapiwa's daughters:** the Dyoko chart listed three unnamed girls, but the family confirmed Tapiwa and Lorraine have **only two**: Adele Ngwadzai and Ayla Ngwadzai. The first two placeholders were renamed; the third (`g6_tapiwa_girl3`) was deleted on 17 Dec 2026. Don't re-add it from the chart.
 - **Prior unions** (Marshall, Munashe, Tapiwa, Delight) link to one parent only, so they draw with the dashed violet line and get the **Separate union** / **Half-sibling** badges. `validate.mjs` checks this, plus Stanley's parents, his 2nd place and his 4 children.
@@ -296,7 +297,7 @@ Neither PIN appears in `index.html`. **To change a PIN:** edit the quoted value 
 | Feature | How it works | Code |
 |---|---|---|
 | **PIN gate** | Shows `#pin-gate` until `FAMILY_PIN` is typed; remembered for the browser tab. | `initGate` (556) |
-| **Data repair** | `cleanRecord` normalises each record (gender → `M`/`F`/`null`). `syncGraph` makes links two-way, removes broken IDs, and logs a summary such as `[family-tree] 410 people · … parent–child links and … marriages verified`. | 70, 83 |
+| **Data repair** | `cleanRecord` normalises each record (gender → `M`/`F`/`null`). `syncGraph` makes links two-way, removes broken IDs, and logs a summary such as `[family-tree] 409 people · … parent–child links and … marriages verified`. | 70, 83 |
 | **Tree drawing** | `f3.createChart` with depth 6, siblings of the focused person shown, cards as HTML from `renderCard`. The chart always gets a **copy** of the data (`chartData()`), because family-chart rewrites what it's given. Tapping a card calls `selectPerson`. | `initChart` (631), `renderCard` (733), `selectPerson` (780) |
 | **Birth order layout** | `setSortChildrenFunction(birthCompare)` orders children under each parent. `orderSiblingRow` (a before-redraw hook) re-slots the focused person's whole row, half-siblings included, using `birthRow`. Without these, family-chart moves whoever is tapped to the front. | `birthCompare` (180), `birthRow` (656), `orderSiblingRow` (672) |
 | **Line colours** | After each redraw `decorateLinks` classes every connector: **gold** `link-union` (with a pair-of-rings marker placed in the gap beside each spouse), **sky-blue** `link-child`, **dashed violet** `link-separate` (decided by `isSeparateUnion`). **Same person drawn twice:** someone with partners in two places (e.g. Dzangare, married to Elizabeth Njanje and father of Regina Njanje's child Tinashe) appears beside each partner. `renderCard` adds a small grey note, "⇄ Also with …", to each copy (family-chart marks copies with `d.duplicate`). By the family's choice, there is deliberately no connecting line. | `decorateLinks` (694), `isSeparateUnion` (193) |
