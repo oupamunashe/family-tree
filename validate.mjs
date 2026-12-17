@@ -68,7 +68,7 @@ for (const name of ['Mary Dyoko', 'Godfrey Muchenga', 'Oupa Munashe Muchenga', '
   if (n !== 1) errors.push(`"${name}" should appear exactly once, found ${n}`);
 }
 // The Chimvuri lineage joins through the one existing Jane Chimvuri record.
-for (const name of ['Jane Chimvuri', 'Sekuru Chimvuri', 'Gogo Kutsenga', 'Aswel Malunga', 'Cephas Kadango']) {
+for (const name of ['Jane Chimvuri', 'Sekuru Chimvuri', 'Gogo Kutsenga', 'Aswel Malunga', 'Cephas Kadango', 'Stanley Pasipanodya Ngwadzai', 'Diana Muchenga', 'Tapiwa Dean Ngwadzai', 'Ruvimbo Molita Ngwadzai', 'Charles Ngwadzai', 'Roelin Ngwadzai', 'Charles Tonderai Matara', 'Janet Duma']) {
   const n = familyData.filter((p) => p.data.name === name).length;
   if (n !== 1) errors.push(`"${name}" should appear exactly once, found ${n}`);
 }
@@ -77,6 +77,18 @@ if (jane && !(jane.rels.parents.includes('g1_chimvuri') && jane.rels.parents.inc
 if (byId.get('g1_chimvuri')?.rels.children.indexOf('g2_jane') !== 2) errors.push('Jane Chimvuri must be the 3rd child listed for Sekuru Chimvuri');
 const loveness = byId.get('g2_loveness');
 if (loveness && loveness.rels.children.some((c) => byId.get(c)?.rels.parents.includes('g2_philemon_mudzingwa'))) errors.push('Loveness Chimvuri had no children with Philemon Mudzingwa; her children are John Mudzingwa\'s');
+// Matara bridge: Stanley Ngwadzai is the 2nd child of Charles Tonderai Matara and Janet Duma. His four children:
+// Tapiwa (an earlier union, Stanley only) and three with Diana Muchenga. The prior-union children link to one parent only.
+const stanley = byId.get('g4_stanley');
+if (stanley) {
+  if (!(stanley.rels.parents.includes('g3_charles_matara') && stanley.rels.parents.includes('g3_janet_duma'))) errors.push('Stanley Ngwadzai must link up to Charles Tonderai Matara and Janet Duma');
+  if (byId.get('g3_charles_matara')?.rels.children.indexOf('g4_stanley') !== 1) errors.push('Stanley Ngwadzai must be the 2nd child listed for Charles Tonderai Matara');
+  if (stanley.rels.children.length !== 4) errors.push('Stanley Ngwadzai should have 4 children (Tapiwa plus three with Diana Muchenga)');
+}
+for (const [kid, parent] of [['g5_tapiwa', 'g4_stanley'], ['g5_marshall_zvai', 'g4_tambudzai_zvai'], ['g5_munashe_zvai', 'g4_tambudzai_zvai'], ['g5_delight_matara', 'g4_chipo_matara']]) {
+  const k = byId.get(kid);
+  if (k && (k.rels.parents.length !== 1 || k.rels.parents[0] !== parent)) errors.push(`${k.data.name} is from an earlier union and must link only to ${byId.get(parent)?.data.name}`);
+}
 // Chimvuri and Chimbani are separate families: no Chimbani may be recorded as a Chimvuri by blood.
 // (Marrying a Chimvuri descendant is fine: Paida Chimbani Moyo is Oupa's wife.)
 const chimvuri = new Set();

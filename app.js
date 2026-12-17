@@ -23,6 +23,8 @@ const FOUNDERS = [
   { line: 'Chimvuri', key: 'chimvuri', ids: ['g0_chimvuri_father', 'g1_chimvuri', 'g1_kutsenga'], minor: true },
   // Paida's family. Minor, so Oupa and Paida's children stay tagged with the Muchenga line.
   { line: 'Chimbani Moyo', key: 'chimbani', ids: ['g3_weddington', 'g3_vimbai'], minor: true },
+  // Stanley Ngwadzai's family. Minor, so his children with Diana Muchenga stay tagged with the Muchenga line.
+  { line: 'Matara', key: 'matara', ids: ['g3_charles_matara', 'g3_janet_duma'], minor: true },
 ];
 // Parents whose children's birth order isn't known. Their children get no "older/younger" labels,
 // no elder/younger Shona titles and no "second child" wording. The order of the list is kept as written.
@@ -622,6 +624,7 @@ function openApp() {
     if (askWhoIsViewing) openViewerPicker({ jumpToViewer: !byId.has(fromUrl) });
   });
   window.addEventListener('popstate', () => {
+    if (!chart) return; // Back pressed before the tree has been drawn; the first draw uses the URL anyway.
     const id = new URL(location.href).searchParams.get('person');
     selectPerson(byId.has(id) ? id : (viewerId || DEFAULT_PERSON_ID), { history: 'none', openDrawer: byId.has(id) });
   });
@@ -871,7 +874,7 @@ function initLegend() {
 function renderLegendSides() {
   $('#legend-sides').innerHTML = viewerId
     ? '<span class="sw-edge e-pat"></span>Paternal <span class="sw-edge e-mat"></span>Maternal <span class="sw-edge e-self"></span>You'
-    : '<span class="sw-edge e-much"></span>Muchenga Line <span class="sw-edge e-dyo"></span>Dyoko Line <span class="sw-edge e-chim"></span>Chimvuri Line <span class="sw-edge e-chimb"></span>Chimbani Moyo Line';
+    : '<span class="sw-edge e-much"></span>Muchenga Line <span class="sw-edge e-dyo"></span>Dyoko Line <span class="sw-edge e-chim"></span>Chimvuri Line <span class="sw-edge e-chimb"></span>Chimbani Moyo Line <span class="sw-edge e-matara"></span>Matara Line';
 }
 
 function initRoots() {
@@ -1132,10 +1135,16 @@ function personSummary(id) {
     const n = p.rels.children.filter((cid) => P(cid).rels.parents.includes(sid)).length;
     return `${spouses[i]}${n ? ` (${countText(n)})` : ''}`;
   });
-  if (spouses.length > 1) {
+  // Children whose other parent isn't one of the recorded partners (Tapiwa, Stanley Ngwadzai's son before
+  // Diana Muchenga) are named separately, so they aren't counted as the partner's children.
+  const solo = spouses.length ? p.rels.children.filter((cid) => !p.rels.spouses.some((sid) => P(cid).rels.parents.includes(sid))) : [];
+  const soloText = solo.length ? `${gendered(p, 'father', 'mother', 'parent')} of ${listJoin(solo.map(nameInSentence))} from another relationship` : '';
+  const partnered = spouses.length > 1 || solo.length;
+  if (partnered) {
     clauses.push(`married to ${listJoin(withEach)}`);
   } else if (spouses.length) clauses.push(`married to ${listJoin(spouses)}${kids ? ` with ${kidsText}` : ''}`);
   else if (kids) clauses.push(`${gendered(p, 'father', 'mother', 'parent')} of ${kidsText}`);
+  if (soloText) clauses.push(soloText);
 
   if (!p.rels.parents.length) {
     // Founders and people who married into the family have no birth-order clause.
@@ -1145,7 +1154,7 @@ function personSummary(id) {
     const withKids = kids ? `, with ${kidsText}` : '';
     let text;
     if (founder) text = `${name} is a founding ancestor of the ${founder.line} family${clauses.length ? `, ${clauses.join(', ')}` : ''}`;
-    else if (marriedInto && spouses.length) text = `${name} married into the ${marriedInto} family as the ${gendered(p, 'husband', 'wife', 'spouse')} of ${spouses.length > 1 ? listJoin(withEach) : `${listJoin(spouses)}${withKids}`}`;
+    else if (marriedInto && spouses.length) text = `${name} married into the ${marriedInto} family as the ${gendered(p, 'husband', 'wife', 'spouse')} of ${partnered ? listJoin(withEach) : `${listJoin(spouses)}${withKids}`}${soloText ? `, and is the ${soloText}` : ''}`;
     else if (clauses.length) text = `${name} is ${clauses.join(', and ')}`;
     else text = `${name} is recorded in ${p.data.branch || 'the family tree'}`;
     return { lead: summaryLead(id), text: `${text}.` };

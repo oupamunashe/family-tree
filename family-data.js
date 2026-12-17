@@ -276,13 +276,13 @@ export const familyData = [
   },
   {
     id: "g4_stanley",
-    data: {"name": "Stanley P. Ngwadzai", "nickname": "", "gender": "M", "deceased": false, "side": "both", "generation": 4, "branch": "Godfrey & Mary Muchenga Family", "location": "", "notes": "Husband of Diana Muchenga. Spelled \"Nwadzai\" in the source chart."},
-    rels: {"parents": [], "spouses": ["g4_diana"], "children": ["g5_tapiwa", "g5_ruvimbo", "g5_charles", "g5_roelin"]}
+    data: {"name": "Stanley Pasipanodya Ngwadzai", "nickname": "", "gender": "M", "deceased": false, "side": "both", "generation": 4, "branch": "Godfrey & Mary Muchenga Family", "location": "", "notes": "Second-born of Charles Tonderai Matara and Janet Duma. Husband of Diana Muchenga, with three children; father of Tapiwa Dean Ngwadzai from an earlier union, so four children in all. Spelled \"Nwadzai\" in the source chart."},
+    rels: {"parents": ["g3_charles_matara", "g3_janet_duma"], "spouses": ["g4_diana"], "children": ["g5_tapiwa", "g5_ruvimbo", "g5_charles", "g5_roelin"]}
   },
   {
     id: "g5_tapiwa",
-    data: {"name": "Tapiwa Dean Ngwadzai", "nickname": "", "gender": "M", "deceased": false, "side": "both", "generation": 5, "branch": "Godfrey & Mary Muchenga Family", "location": "", "notes": "Linked to Stanley P. Ngwadzai only in the source chart (stepson of Diana Muchenga)."},
-    rels: {"parents": ["g4_stanley"], "spouses": ["g5_tapiwa_sp"], "children": ["g6_tapiwa_girl1", "g6_tapiwa_girl2", "g6_tapiwa_girl3"]}
+    data: {"name": "Tapiwa Dean Ngwadzai", "nickname": "", "gender": "M", "deceased": false, "side": "both", "generation": 5, "branch": "Godfrey & Mary Muchenga Family", "location": "", "notes": "Stanley P. Ngwadzai's child before marrying Diana Muchenga"},
+    rels: {"parents": ["g4_stanley"], "spouses": ["g5_tapiwa_sp"], "children": ["g6_tapiwa_girl1", "g6_tapiwa_girl2"]}
   },
   {
     id: "g5_ruvimbo",
@@ -301,22 +301,17 @@ export const familyData = [
   },
   {
     id: "g5_tapiwa_sp",
-    data: {"name": "Spouse (Name Unknown)", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 5, "branch": "Godfrey & Mary Muchenga Family", "location": "", "notes": "Wife of Tapiwa Dean Ngwadzai. Listed as \"Married\" in the Dyoko (Aswel) family chart."},
-    rels: {"parents": [], "spouses": ["g5_tapiwa"], "children": ["g6_tapiwa_girl1", "g6_tapiwa_girl2", "g6_tapiwa_girl3"]}
+    data: {"name": "Lorraine Muchairi", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 5, "branch": "Godfrey & Mary Muchenga Family", "location": "", "notes": "Wife of Tapiwa Dean Ngwadzai."},
+    rels: {"parents": [], "spouses": ["g5_tapiwa"], "children": ["g6_tapiwa_girl1", "g6_tapiwa_girl2"]}
   },
   {
     id: "g6_tapiwa_girl1",
-    data: {"name": "Daughter (Name Unknown)", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 6, "branch": "Godfrey & Mary Muchenga Family", "location": "", "notes": "Listed as \"Girl\" in the Dyoko (Aswel) family chart."},
+    data: {"name": "Adele Ngwadzai", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 6, "branch": "Godfrey & Mary Muchenga Family", "location": "", "notes": "Daughter of Tapiwa Dean Ngwadzai and Lorraine Muchairi."},
     rels: {"parents": ["g5_tapiwa", "g5_tapiwa_sp"], "spouses": [], "children": []}
   },
   {
     id: "g6_tapiwa_girl2",
-    data: {"name": "Daughter (Name Unknown)", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 6, "branch": "Godfrey & Mary Muchenga Family", "location": "", "notes": "Listed as \"Girl\" in the Dyoko (Aswel) family chart."},
-    rels: {"parents": ["g5_tapiwa", "g5_tapiwa_sp"], "spouses": [], "children": []}
-  },
-  {
-    id: "g6_tapiwa_girl3",
-    data: {"name": "Daughter (Name Unknown)", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 6, "branch": "Godfrey & Mary Muchenga Family", "location": "", "notes": "Listed as \"Girl\" in the Dyoko (Aswel) family chart."},
+    data: {"name": "Ayla Ngwadzai", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 6, "branch": "Godfrey & Mary Muchenga Family", "location": "", "notes": "Daughter of Tapiwa Dean Ngwadzai and Lorraine Muchairi."},
     rels: {"parents": ["g5_tapiwa", "g5_tapiwa_sp"], "spouses": [], "children": []}
   },
   {
@@ -1823,5 +1818,250 @@ export const familyData = [
     id: "g3_zandile",
     data: {"name": "Zandile", "nickname": "", "gender": "F", "deceased": false, "side": "maternal", "generation": 3, "branch": "Loveness's Line (Mudzingwa)", "location": "", "notes": ""},
     rels: {"parents": ["g2_loveness", "g2_john_mudzingwa"], "spouses": [], "children": []}
+  },
+  {
+    id: "g2_teekeshe",
+    data: {"name": "Teekeshe", "nickname": "", "gender": "M", "deceased": false, "side": "both", "generation": 2, "branch": "Matara / Ngwadzai Family", "location": "", "notes": "Father of Janet Duma."},
+    rels: {"parents": [], "spouses": ["g2_amaphosa"], "children": ["g3_janet_duma"]}
+  },
+  {
+    id: "g2_amaphosa",
+    data: {"name": "Amaphosa", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 2, "branch": "Matara / Ngwadzai Family", "location": "", "notes": "Mother of Janet Duma. Wife of Teekeshe."},
+    rels: {"parents": [], "spouses": ["g2_teekeshe"], "children": ["g3_janet_duma"]}
+  },
+  {
+    id: "g3_charles_matara",
+    data: {"name": "Charles Tonderai Matara", "nickname": "", "gender": "M", "deceased": true, "side": "both", "generation": 3, "branch": "Matara / Ngwadzai Family", "location": "", "notes": "Founder of the Matara family. Husband of Janet Duma and father of six, including Stanley Pasipanodya Ngwadzai."},
+    rels: {"parents": [], "spouses": ["g3_janet_duma"], "children": ["g4_shepherd_matara", "g4_stanley", "g4_chipo_matara", "g4_tendai_matara", "g4_viola_matara", "g4_allen_matara"]}
+  },
+  {
+    id: "g3_janet_duma",
+    data: {"name": "Janet Duma", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 3, "branch": "Matara / Ngwadzai Family", "location": "", "notes": "Wife of Charles Tonderai Matara. Daughter of Teekeshe and Amaphosa."},
+    rels: {"parents": ["g2_teekeshe", "g2_amaphosa"], "spouses": ["g3_charles_matara"], "children": ["g4_shepherd_matara", "g4_stanley", "g4_chipo_matara", "g4_tendai_matara", "g4_viola_matara", "g4_allen_matara"]}
+  },
+  {
+    id: "g4_shepherd_matara",
+    data: {"name": "Shepherd Itai Matara", "nickname": "", "gender": "M", "deceased": false, "side": "both", "generation": 4, "branch": "Matara / Ngwadzai Family", "location": "", "notes": "Firstborn of Charles Tonderai Matara and Janet Duma. Husband of Tambudzai Zvai."},
+    rels: {"parents": ["g3_charles_matara", "g3_janet_duma"], "spouses": ["g4_tambudzai_zvai"], "children": ["g5_nicla_matara", "g5_hazel_matara", "g5_denis_matara"]}
+  },
+  {
+    id: "g4_tambudzai_zvai",
+    data: {"name": "Tambudzai Zvai", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 4, "branch": "Matara / Ngwadzai Family", "location": "", "notes": "Wife of Shepherd Itai Matara. Mother of Marshall and Munashe from an earlier union."},
+    rels: {"parents": [], "spouses": ["g4_shepherd_matara"], "children": ["g5_marshall_zvai", "g5_munashe_zvai", "g5_nicla_matara", "g5_hazel_matara", "g5_denis_matara"]}
+  },
+  {
+    id: "g5_marshall_zvai",
+    data: {"name": "Marshall", "nickname": "", "gender": "M", "deceased": false, "side": "both", "generation": 5, "branch": "Matara / Ngwadzai Family", "location": "", "notes": "Tambudzai Zvai's child before marrying Shepherd Itai Matara"},
+    rels: {"parents": ["g4_tambudzai_zvai"], "spouses": ["g5_marshall_zvai_sp"], "children": ["g6_marshall_zvai_child"]}
+  },
+  {
+    id: "g5_marshall_zvai_sp",
+    data: {"name": "Spouse (Name Unknown)", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 5, "branch": "Matara / Ngwadzai Family", "location": "", "notes": "Partner of Marshall."},
+    rels: {"parents": [], "spouses": ["g5_marshall_zvai"], "children": ["g6_marshall_zvai_child"]}
+  },
+  {
+    id: "g6_marshall_zvai_child",
+    data: {"name": "Child (Name Unknown)", "nickname": "", "gender": null, "deceased": false, "side": "both", "generation": 6, "branch": "Matara / Ngwadzai Family", "location": "", "notes": ""},
+    rels: {"parents": ["g5_marshall_zvai", "g5_marshall_zvai_sp"], "spouses": [], "children": []}
+  },
+  {
+    id: "g5_munashe_zvai",
+    data: {"name": "Munashe", "nickname": "", "gender": "M", "deceased": false, "side": "both", "generation": 5, "branch": "Matara / Ngwadzai Family", "location": "", "notes": "Tambudzai Zvai's child before marrying Shepherd Itai Matara"},
+    rels: {"parents": ["g4_tambudzai_zvai"], "spouses": [], "children": []}
+  },
+  {
+    id: "g5_nicla_matara",
+    data: {"name": "Nicla Matara", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 5, "branch": "Matara / Ngwadzai Family", "location": "", "notes": ""},
+    rels: {"parents": ["g4_shepherd_matara", "g4_tambudzai_zvai"], "spouses": ["g5_nicla_matara_sp"], "children": ["g6_nicla_matara_child"]}
+  },
+  {
+    id: "g5_nicla_matara_sp",
+    data: {"name": "Spouse (Name Unknown)", "nickname": "", "gender": "M", "deceased": false, "side": "both", "generation": 5, "branch": "Matara / Ngwadzai Family", "location": "", "notes": "Partner of Nicla Matara."},
+    rels: {"parents": [], "spouses": ["g5_nicla_matara"], "children": ["g6_nicla_matara_child"]}
+  },
+  {
+    id: "g6_nicla_matara_child",
+    data: {"name": "Child (Name Unknown)", "nickname": "", "gender": null, "deceased": false, "side": "both", "generation": 6, "branch": "Matara / Ngwadzai Family", "location": "", "notes": ""},
+    rels: {"parents": ["g5_nicla_matara", "g5_nicla_matara_sp"], "spouses": [], "children": []}
+  },
+  {
+    id: "g5_hazel_matara",
+    data: {"name": "Hazel Matara", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 5, "branch": "Matara / Ngwadzai Family", "location": "", "notes": ""},
+    rels: {"parents": ["g4_shepherd_matara", "g4_tambudzai_zvai"], "spouses": ["g5_hazel_matara_sp"], "children": ["g6_hazel_matara_child"]}
+  },
+  {
+    id: "g5_hazel_matara_sp",
+    data: {"name": "Spouse (Name Unknown)", "nickname": "", "gender": "M", "deceased": false, "side": "both", "generation": 5, "branch": "Matara / Ngwadzai Family", "location": "", "notes": "Partner of Hazel Matara."},
+    rels: {"parents": [], "spouses": ["g5_hazel_matara"], "children": ["g6_hazel_matara_child"]}
+  },
+  {
+    id: "g6_hazel_matara_child",
+    data: {"name": "Child (Name Unknown)", "nickname": "", "gender": null, "deceased": false, "side": "both", "generation": 6, "branch": "Matara / Ngwadzai Family", "location": "", "notes": ""},
+    rels: {"parents": ["g5_hazel_matara", "g5_hazel_matara_sp"], "spouses": [], "children": []}
+  },
+  {
+    id: "g5_denis_matara",
+    data: {"name": "Denis Matara", "nickname": "", "gender": "M", "deceased": false, "side": "both", "generation": 5, "branch": "Matara / Ngwadzai Family", "location": "", "notes": "Also spelled Dennis Matara."},
+    rels: {"parents": ["g4_shepherd_matara", "g4_tambudzai_zvai"], "spouses": ["g5_denis_matara_sp"], "children": ["g6_denis_matara_child"]}
+  },
+  {
+    id: "g5_denis_matara_sp",
+    data: {"name": "Spouse (Name Unknown)", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 5, "branch": "Matara / Ngwadzai Family", "location": "", "notes": "Partner of Denis Matara."},
+    rels: {"parents": [], "spouses": ["g5_denis_matara"], "children": ["g6_denis_matara_child"]}
+  },
+  {
+    id: "g6_denis_matara_child",
+    data: {"name": "Child (Name Unknown)", "nickname": "", "gender": null, "deceased": false, "side": "both", "generation": 6, "branch": "Matara / Ngwadzai Family", "location": "", "notes": ""},
+    rels: {"parents": ["g5_denis_matara", "g5_denis_matara_sp"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_chipo_matara",
+    data: {"name": "Chipo Edison Matara", "nickname": "", "gender": "M", "deceased": false, "side": "both", "generation": 4, "branch": "Matara / Ngwadzai Family", "location": "", "notes": "Twin with Tendai Matara"},
+    rels: {"parents": ["g3_charles_matara", "g3_janet_duma"], "spouses": ["g4_rachel_matiye"], "children": ["g5_delight_matara", "g5_alouis_matara", "g5_paidamoyo_matara", "g5_wendy_matara"]}
+  },
+  {
+    id: "g4_rachel_matiye",
+    data: {"name": "Rachel Matiye", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 4, "branch": "Matara / Ngwadzai Family", "location": "", "notes": "Wife of Chipo Edison Matara."},
+    rels: {"parents": [], "spouses": ["g4_chipo_matara"], "children": ["g5_alouis_matara", "g5_paidamoyo_matara", "g5_wendy_matara"]}
+  },
+  {
+    id: "g5_delight_matara",
+    data: {"name": "Delight Matara", "nickname": "", "gender": null, "deceased": false, "side": "both", "generation": 5, "branch": "Matara / Ngwadzai Family", "location": "", "notes": "Chipo Edison Matara's child before marrying Rachel Matiye"},
+    rels: {"parents": ["g4_chipo_matara"], "spouses": ["g5_delight_matara_sp"], "children": ["g6_delight_matara_child"]}
+  },
+  {
+    id: "g5_delight_matara_sp",
+    data: {"name": "Spouse (Name Unknown)", "nickname": "", "gender": null, "deceased": false, "side": "both", "generation": 5, "branch": "Matara / Ngwadzai Family", "location": "", "notes": "Partner of Delight Matara."},
+    rels: {"parents": [], "spouses": ["g5_delight_matara"], "children": ["g6_delight_matara_child"]}
+  },
+  {
+    id: "g6_delight_matara_child",
+    data: {"name": "Child (Name Unknown)", "nickname": "", "gender": null, "deceased": false, "side": "both", "generation": 6, "branch": "Matara / Ngwadzai Family", "location": "", "notes": ""},
+    rels: {"parents": ["g5_delight_matara", "g5_delight_matara_sp"], "spouses": [], "children": []}
+  },
+  {
+    id: "g5_alouis_matara",
+    data: {"name": "Alouis Matara", "nickname": "", "gender": "M", "deceased": false, "side": "both", "generation": 5, "branch": "Matara / Ngwadzai Family", "location": "", "notes": ""},
+    rels: {"parents": ["g4_chipo_matara", "g4_rachel_matiye"], "spouses": ["g5_alouis_matara_sp"], "children": ["g6_alouis_matara_child"]}
+  },
+  {
+    id: "g5_alouis_matara_sp",
+    data: {"name": "Spouse (Name Unknown)", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 5, "branch": "Matara / Ngwadzai Family", "location": "", "notes": "Partner of Alouis Matara."},
+    rels: {"parents": [], "spouses": ["g5_alouis_matara"], "children": ["g6_alouis_matara_child"]}
+  },
+  {
+    id: "g6_alouis_matara_child",
+    data: {"name": "Child (Name Unknown)", "nickname": "", "gender": null, "deceased": false, "side": "both", "generation": 6, "branch": "Matara / Ngwadzai Family", "location": "", "notes": ""},
+    rels: {"parents": ["g5_alouis_matara", "g5_alouis_matara_sp"], "spouses": [], "children": []}
+  },
+  {
+    id: "g5_paidamoyo_matara",
+    data: {"name": "Paidamoyo Matara", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 5, "branch": "Matara / Ngwadzai Family", "location": "", "notes": ""},
+    rels: {"parents": ["g4_chipo_matara", "g4_rachel_matiye"], "spouses": [], "children": []}
+  },
+  {
+    id: "g5_wendy_matara",
+    data: {"name": "Wendy Matara", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 5, "branch": "Matara / Ngwadzai Family", "location": "", "notes": ""},
+    rels: {"parents": ["g4_chipo_matara", "g4_rachel_matiye"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_tendai_matara",
+    data: {"name": "Tendai Matara", "nickname": "", "gender": "M", "deceased": false, "side": "both", "generation": 4, "branch": "Matara / Ngwadzai Family", "location": "", "notes": "Twin with Chipo Edison Matara"},
+    rels: {"parents": ["g3_charles_matara", "g3_janet_duma"], "spouses": ["g4_tendai_matara_sp"], "children": ["g5_tendai_matara_jnr", "g5_hazvinei_matara", "g5_simbarashe_matara", "g5_olinda_matara", "g5_tendai_matara_child5", "g5_tendai_matara_child6"]}
+  },
+  {
+    id: "g4_tendai_matara_sp",
+    data: {"name": "Spouse (Name Unknown)", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 4, "branch": "Matara / Ngwadzai Family", "location": "", "notes": "Wife of Tendai Matara."},
+    rels: {"parents": [], "spouses": ["g4_tendai_matara"], "children": ["g5_tendai_matara_jnr", "g5_hazvinei_matara", "g5_simbarashe_matara", "g5_olinda_matara", "g5_tendai_matara_child5", "g5_tendai_matara_child6"]}
+  },
+  {
+    id: "g5_tendai_matara_jnr",
+    data: {"name": "Tendai Matara (Jnr)", "nickname": "", "gender": "M", "deceased": false, "side": "both", "generation": 5, "branch": "Matara / Ngwadzai Family", "location": "", "notes": ""},
+    rels: {"parents": ["g4_tendai_matara", "g4_tendai_matara_sp"], "spouses": ["g5_tendai_matara_jnr_sp"], "children": ["g6_tendai_matara_jnr_child"]}
+  },
+  {
+    id: "g5_tendai_matara_jnr_sp",
+    data: {"name": "Spouse (Name Unknown)", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 5, "branch": "Matara / Ngwadzai Family", "location": "", "notes": "Partner of Tendai Matara (Jnr)."},
+    rels: {"parents": [], "spouses": ["g5_tendai_matara_jnr"], "children": ["g6_tendai_matara_jnr_child"]}
+  },
+  {
+    id: "g6_tendai_matara_jnr_child",
+    data: {"name": "Child (Name Unknown)", "nickname": "", "gender": null, "deceased": false, "side": "both", "generation": 6, "branch": "Matara / Ngwadzai Family", "location": "", "notes": ""},
+    rels: {"parents": ["g5_tendai_matara_jnr", "g5_tendai_matara_jnr_sp"], "spouses": [], "children": []}
+  },
+  {
+    id: "g5_hazvinei_matara",
+    data: {"name": "Hazvinei Matara", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 5, "branch": "Matara / Ngwadzai Family", "location": "", "notes": ""},
+    rels: {"parents": ["g4_tendai_matara", "g4_tendai_matara_sp"], "spouses": [], "children": []}
+  },
+  {
+    id: "g5_simbarashe_matara",
+    data: {"name": "Simbarashe Matara", "nickname": "", "gender": "M", "deceased": false, "side": "both", "generation": 5, "branch": "Matara / Ngwadzai Family", "location": "", "notes": ""},
+    rels: {"parents": ["g4_tendai_matara", "g4_tendai_matara_sp"], "spouses": [], "children": []}
+  },
+  {
+    id: "g5_olinda_matara",
+    data: {"name": "Olinda Matara", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 5, "branch": "Matara / Ngwadzai Family", "location": "", "notes": ""},
+    rels: {"parents": ["g4_tendai_matara", "g4_tendai_matara_sp"], "spouses": [], "children": []}
+  },
+  {
+    id: "g5_tendai_matara_child5",
+    data: {"name": "Child 5 (Name Unknown)", "nickname": "", "gender": null, "deceased": false, "side": "both", "generation": 5, "branch": "Matara / Ngwadzai Family", "location": "", "notes": ""},
+    rels: {"parents": ["g4_tendai_matara", "g4_tendai_matara_sp"], "spouses": [], "children": []}
+  },
+  {
+    id: "g5_tendai_matara_child6",
+    data: {"name": "Child 6 (Name Unknown)", "nickname": "", "gender": null, "deceased": false, "side": "both", "generation": 5, "branch": "Matara / Ngwadzai Family", "location": "", "notes": ""},
+    rels: {"parents": ["g4_tendai_matara", "g4_tendai_matara_sp"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_viola_matara",
+    data: {"name": "Viola Matara", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 4, "branch": "Matara / Ngwadzai Family", "location": "", "notes": ""},
+    rels: {"parents": ["g3_charles_matara", "g3_janet_duma"], "spouses": ["g4_viola_matara_sp"], "children": ["g5_viola_matara_child1", "g5_viola_matara_child2"]}
+  },
+  {
+    id: "g4_viola_matara_sp",
+    data: {"name": "Spouse (Name Unknown)", "nickname": "", "gender": "M", "deceased": false, "side": "both", "generation": 4, "branch": "Matara / Ngwadzai Family", "location": "", "notes": "Husband of Viola Matara."},
+    rels: {"parents": [], "spouses": ["g4_viola_matara"], "children": ["g5_viola_matara_child1", "g5_viola_matara_child2"]}
+  },
+  {
+    id: "g5_viola_matara_child1",
+    data: {"name": "Child 1 (Name Unknown)", "nickname": "", "gender": null, "deceased": false, "side": "both", "generation": 5, "branch": "Matara / Ngwadzai Family", "location": "", "notes": ""},
+    rels: {"parents": ["g4_viola_matara", "g4_viola_matara_sp"], "spouses": [], "children": []}
+  },
+  {
+    id: "g5_viola_matara_child2",
+    data: {"name": "Child 2 (Name Unknown)", "nickname": "", "gender": null, "deceased": false, "side": "both", "generation": 5, "branch": "Matara / Ngwadzai Family", "location": "", "notes": ""},
+    rels: {"parents": ["g4_viola_matara", "g4_viola_matara_sp"], "spouses": [], "children": []}
+  },
+  {
+    id: "g4_allen_matara",
+    data: {"name": "Allen Matara", "nickname": "", "gender": "M", "deceased": false, "side": "both", "generation": 4, "branch": "Matara / Ngwadzai Family", "location": "", "notes": ""},
+    rels: {"parents": ["g3_charles_matara", "g3_janet_duma"], "spouses": ["g4_mazwi_gochera"], "children": ["g5_nyasha_matara", "g5_shona_matara", "g5_mudiwa_matara", "g5_flynn_matara"]}
+  },
+  {
+    id: "g4_mazwi_gochera",
+    data: {"name": "Mazwi Gochera", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 4, "branch": "Matara / Ngwadzai Family", "location": "", "notes": "Wife of Allen Matara."},
+    rels: {"parents": [], "spouses": ["g4_allen_matara"], "children": ["g5_nyasha_matara", "g5_shona_matara", "g5_mudiwa_matara", "g5_flynn_matara"]}
+  },
+  {
+    id: "g5_nyasha_matara",
+    data: {"name": "Nyasha Matara", "nickname": "", "gender": "F", "deceased": false, "side": "both", "generation": 5, "branch": "Matara / Ngwadzai Family", "location": "", "notes": ""},
+    rels: {"parents": ["g4_allen_matara", "g4_mazwi_gochera"], "spouses": [], "children": []}
+  },
+  {
+    id: "g5_shona_matara",
+    data: {"name": "Shona Matara", "nickname": "", "gender": null, "deceased": false, "side": "both", "generation": 5, "branch": "Matara / Ngwadzai Family", "location": "", "notes": ""},
+    rels: {"parents": ["g4_allen_matara", "g4_mazwi_gochera"], "spouses": [], "children": []}
+  },
+  {
+    id: "g5_mudiwa_matara",
+    data: {"name": "Mudiwa Matara", "nickname": "", "gender": "M", "deceased": false, "side": "both", "generation": 5, "branch": "Matara / Ngwadzai Family", "location": "", "notes": ""},
+    rels: {"parents": ["g4_allen_matara", "g4_mazwi_gochera"], "spouses": [], "children": []}
+  },
+  {
+    id: "g5_flynn_matara",
+    data: {"name": "Flynn Matara", "nickname": "", "gender": null, "deceased": false, "side": "both", "generation": 5, "branch": "Matara / Ngwadzai Family", "location": "", "notes": ""},
+    rels: {"parents": ["g4_allen_matara", "g4_mazwi_gochera"], "spouses": [], "children": []}
   }
 ];

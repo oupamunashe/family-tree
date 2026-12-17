@@ -22,6 +22,7 @@
   --line-dyoko: #22d3ee;
   --line-chimvuri: #a3e635;
   --line-chimbani: #818cf8;
+  --line-matara: #facc15;
   --danger: #f87171;
   --radius: 14px;
   --topbar-h: 62px;
@@ -217,6 +218,7 @@ body.compact .fc-same { font-size: 10px; margin-top: 2px; }
 .fc-card.l-dyoko::before { background: var(--line-dyoko); }
 .fc-card.l-chimvuri::before { background: var(--line-chimvuri); }
 .fc-card.l-chimbani::before { background: var(--line-chimbani); }
+.fc-card.l-matara::before { background: var(--line-matara); }
 .fc-card.l-both::before { background: linear-gradient(var(--line-muchenga), var(--line-dyoko)); }
 .fc-card.is-placeholder { border-style: dashed; }
 .fc-card.is-placeholder .fc-name { color: var(--muted); }
@@ -311,6 +313,7 @@ body.drawer-open .controls { bottom: calc(var(--drawer-h, 0px) + 12px); }
 .badge.b-line-dyoko { border-color: var(--line-dyoko); color: #67e8f9; }
 .badge.b-line-chimvuri { border-color: var(--line-chimvuri); color: #bef264; }
 .badge.b-line-chimbani { border-color: var(--line-chimbani); color: #c7d2fe; }
+.badge.b-line-matara { border-color: var(--line-matara); color: #fef08a; }
 .badge.b-line-both { border-color: var(--both); color: #c4b5fd; }
 
 .drawer-body { overflow-y: auto; overscroll-behavior: contain; padding-top: 6px; }
@@ -465,7 +468,7 @@ body.drawer-open .legend { bottom: calc(var(--drawer-h, 0px) + 12px); }
 .lg-separate { stroke: var(--separate); stroke-dasharray: 6 4; }
 .sw-edge { width: 5px; height: 14px; border-radius: 2px; display: inline-block; }
 .e-pat { background: var(--paternal); } .e-mat { background: var(--maternal); } .e-self { background: var(--accent); }
-.e-much { background: var(--line-muchenga); } .e-dyo { background: var(--line-dyoko); } .e-chim { background: var(--line-chimvuri); } .e-chimb { background: var(--line-chimbani); }
+.e-much { background: var(--line-muchenga); } .e-dyo { background: var(--line-dyoko); } .e-chim { background: var(--line-chimvuri); } .e-chimb { background: var(--line-chimbani); } .e-matara { background: var(--line-matara); }
 #f-generation-wrap { display: flex; flex-direction: column; gap: 4px; }
 .p-summary { margin: 4px 0 12px; padding: 10px 12px; border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; background: rgba(56,189,248,.07); line-height: 1.5; font-size: 15px; }
 .p-lead { color: var(--accent); font-weight: 700; }
